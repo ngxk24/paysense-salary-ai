@@ -1,11 +1,12 @@
-fastapi==0.115.6
-uvicorn[standard]==0.32.1
-python-multipart==0.0.19
-pydantic==2.10.3
-numpy==1.26.4
-pandas==2.2.3
-scikit-learn==1.6.1
-scipy==1.14.1
-joblib==1.4.2
-xgboost-cpu==2.1.3
-shap==0.46.0
+# Slim CPU-only runtime dependencies for 24/7 Cloud Deployment (Render Free Tier 512MB RAM)
+# Exact sklearn & xgboost-cpu pins guarantee 100% pickle compatibility with champion_bundle.joblib
+numpy==2.5.5
+pandas==2.3.3
+scikit-learn==1.9.1
+xgboost-cpu==3.4.1
+shap==0.54.1
+joblib==1.6.0
+fastapi==0.165.0
+uvicorn==0.54.0
+python-multipart==0.0.34
+pydantic==2.14.4

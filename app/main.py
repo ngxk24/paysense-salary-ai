@@ -265,7 +265,8 @@ def predict_single(inp: SalaryProfileInput) -> dict[str, Any]:
     clean_df, _ = clean_salary_df(raw_df, drop_duplicates=False)
     X_feat = engineer_salary_features(clean_df)
 
-    prob_high = float(PIPELINE.predict_proba(X_feat)[0, 1])
+    X_enc = PREPROCESSOR.transform(X_feat)
+    prob_high = float(XGB_MODEL.predict_proba(X_enc)[0, 1])
     prob_low = round(1.0 - prob_high, 4)
     threshold = BAYES_OPT_THRESH if inp.profit_optimal_mode else 0.50
     predicted_label = ">50K" if prob_high >= threshold else "<=50K"
@@ -315,7 +316,7 @@ def _run_batch_df(raw_df: pd.DataFrame, profit_optimal_mode: bool) -> dict[str, 
 
     clean_df, audit = clean_salary_df(raw_df, drop_duplicates=False)
     X_feat = engineer_salary_features(clean_df)
-    probs = PIPELINE.predict_proba(X_feat)[:, 1]
+    probs = XGB_MODEL.predict_proba(PREPROCESSOR.transform(X_feat))[:, 1]
     threshold = BAYES_OPT_THRESH if profit_optimal_mode else 0.50
     preds = np.where(probs >= threshold, ">50K", "<=50K")
 
