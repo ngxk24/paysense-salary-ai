@@ -16,7 +16,15 @@ document.querySelectorAll(".tab-btn").forEach((btn) => {
   });
 });
 
+function setLabTheme(theme) {
+  const mode = theme === "light" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", mode);
+  localStorage.setItem("paysense_theme_v2", mode);
+  document.querySelectorAll(".theme-btn").forEach((b) => b.classList.toggle("active", b.dataset.themeVal === mode));
+}
+
 async function initLab() {
+  setLabTheme(document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark");
   try {
     const res = await fetch("/api/metrics");
     if (!res.ok) return;
@@ -122,7 +130,7 @@ function renderSingleResult(d) {
     return `<div class="shap-row">
       <div class="shap-name" title="${f.feature} = ${f.feature_value}">${f.label_vi}</div>
       <div class="shap-bar-wrap"><div class="shap-center"></div><div class="shap-bar ${cls}" style="width:${pct.toFixed(1)}%"></div></div>
-      <div class="shap-val" style="color:${f.shap_value >= 0 ? "#0f766e" : "#be123c"}">${sign}${f.shap_value.toFixed(3)}</div>
+      <div class="shap-val" style="color:${f.shap_value >= 0 ? "var(--success)" : "var(--error)"}">${sign}${f.shap_value.toFixed(3)}</div>
     </div>`;
   }).join("");
 
@@ -186,10 +194,10 @@ function renderBatchOutput(d) {
 
   document.getElementById("batch-kpis").innerHTML = `
     <div class="kpi-box"><div class="k-lbl">Tổng hồ sơ xử lý</div><div class="k-val">${d.total_rows}</div></div>
-    <div class="kpi-box"><div class="k-lbl">Phân lớp &gt;50K (Tiếp cận)</div><div class="k-val" style="color:#0f766e">${d.label_counts[">50K"]} HS</div></div>
+    <div class="kpi-box"><div class="k-lbl">Phân lớp &gt;50K (Tiếp cận)</div><div class="k-val" style="color:var(--success)">${d.label_counts[">50K"]} HS</div></div>
     <div class="kpi-box"><div class="k-lbl">Chi phí tiếp cận</div><div class="k-val">$${roi.campaign_cost_usd}</div></div>
-    <div class="kpi-box"><div class="k-lbl">Lợi nhuận ròng dự kiến (AI)</div><div class="k-val" style="color:#0f766e">+$${roi.expected_net_profit_usd}</div></div>
-    <div class="kpi-box"><div class="k-lbl">Tăng thêm so với đại trà</div><div class="k-val" style="color:#b45309">+$${roi.profit_uplift_usd}</div></div>
+    <div class="kpi-box"><div class="k-lbl">Lợi nhuận ròng dự kiến (AI)</div><div class="k-val" style="color:var(--success)">+$${roi.expected_net_profit_usd}</div></div>
+    <div class="kpi-box"><div class="k-lbl">Tăng thêm so với đại trà</div><div class="k-val" style="color:var(--accent-bright)">+$${roi.profit_uplift_usd}</div></div>
   `;
 
   document.querySelector("#batch-table tbody").innerHTML = d.preview.map((r) => `
@@ -217,7 +225,7 @@ function renderBenchmarkAndSLA() {
   document.getElementById("cv-kpis").innerHTML = `
     <div class="kpi-box"><div class="k-lbl">5-Fold CV Accuracy</div><div class="k-val">${(cv.accuracy_mean * 100).toFixed(2)}% ± ${(cv.accuracy_std * 100).toFixed(2)}%</div></div>
     <div class="kpi-box"><div class="k-lbl">5-Fold CV ROC-AUC</div><div class="k-val">${cv.auc_mean} ± ${cv.auc_std}</div></div>
-    <div class="kpi-box"><div class="k-lbl">Lãi chiến dịch Bayes (t*=0,29)</div><div class="k-val" style="color:#0f766e">+$${th.bayes_opt_profit_per_1k.toLocaleString()} / 1k KH</div></div>
+    <div class="kpi-box"><div class="k-lbl">Lãi chiến dịch Bayes (t*=0,29)</div><div class="k-val" style="color:var(--success)">+$${th.bayes_opt_profit_per_1k.toLocaleString()} / 1k KH</div></div>
     <div class="kpi-box"><div class="k-lbl">Lift@25% (Lọc tệp &gt;50K)</div><div class="k-val">${th.lift_at_25pct}× (bắt ${th.top25_capture_rate_pct}%)</div></div>
   `;
 

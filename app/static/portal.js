@@ -79,6 +79,20 @@ function setCurrency(curr) {
   }
 }
 
+function getTheme() {
+  return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+}
+
+function setTheme(theme) {
+  const mode = theme === "light" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", mode);
+  localStorage.setItem("paysense_theme_v2", mode);
+  document.querySelectorAll(".theme-btn").forEach((b) => b.classList.toggle("active", b.dataset.themeVal === mode));
+  if (CURRENT_PROFILE && CURRENT_RESULT) {
+    renderOverview(CURRENT_PROFILE, CURRENT_RESULT);
+  }
+}
+
 function switchView(name) {
   document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
   document.querySelectorAll(".nav-tab").forEach((b) => b.classList.toggle("active", b.dataset.view === name));
@@ -116,6 +130,7 @@ async function toggleProfitMode() {
    INIT & PRESETS
    ========================================================================== */
 async function initPortal() {
+  setTheme(getTheme());
   renderHistoryTable();
   const form = document.getElementById("salary-form");
   form.addEventListener("input", () => { updateLiveSummary(); hideAssessError(); });
@@ -303,14 +318,27 @@ function renderOverview(p, res) {
   const isHigh = res.predicted_label === ">50K";
 
   document.getElementById("ctx-name").textContent = CURRENT_NAME;
+  const avEl = document.getElementById("ctx-avatar");
+  if (avEl) {
+    const words = String(CURRENT_NAME || "P").trim().split(/\s+/);
+    avEl.textContent = (words[words.length - 1] || "P").charAt(0).toUpperCase();
+  }
+  const topBadge = document.getElementById("ctx-tier-badge");
+  if (topBadge && res.campaign_tier) {
+    topBadge.textContent = res.campaign_tier.tier_code;
+    topBadge.className = `gold-badge ${res.campaign_tier.tier_code}`;
+  }
   document.getElementById("ctx-meta").textContent =
-    `${p.age} tuổi, ${OCC_VI[p.occupation] || p.occupation}, ${EDU_VI[p.education_num] || "Bậc " + p.education_num} (${CURRENT_NOTE})`;
+    `${p.age} tuổi · ${OCC_VI[p.occupation] || p.occupation} · ${EDU_VI[p.education_num] || "Bậc " + p.education_num} · ${MAR_VI[p.marital_status] || p.marital_status} (${CURRENT_NOTE})`;
   document.getElementById("ov-latency").textContent = `Phản hồi ${res.latency_ms} ms`;
 
   // Precision SVG Dial + exact trig pointer dot on circle (150, 148), r=120
+  const isDark = getTheme() === "dark";
   const arcLen = 377;
   const offset = (arcLen * (1 - prob)).toFixed(1);
-  const arcColor = isHigh ? "#0f766e" : (prob >= 0.29 ? "#b45309" : "#475569");
+  const arcColor = isHigh
+    ? (isDark ? "#99d3ba" : "#003426")
+    : (prob >= 0.29 ? (isDark ? "#d9a74a" : "#b58328") : (isDark ? "#8a938d" : "#65716b"));
   const arcEl = document.getElementById("gauge-arc");
   arcEl.setAttribute("stroke-dashoffset", offset);
   arcEl.style.strokeDashoffset = offset;
@@ -346,7 +374,7 @@ function renderOverview(p, res) {
   const ct = res.campaign_tier;
   const ci = res.career_indicators;
   const adv = document.getElementById("adv-banner");
-  adv.className = `advisory-banner ${ct.tier_code}`;
+  adv.className = `advisory-card col-advisory ${ct.tier_code}`;
   document.getElementById("adv-tier-code").textContent = ct.tier_code;
   document.getElementById("adv-roi-val").textContent = `Lợi nhuận kỳ vọng: ${fmtMoney(ct.expected_profit_usd, true)} / KH`;
   document.getElementById("adv-title").textContent = ct.tier_title;
@@ -635,10 +663,10 @@ function renderPortalBatch(d) {
 
   document.getElementById("p-batch-kpis").innerHTML = `
     <div class="kpi-cell"><small>Tổng hồ sơ (${escapeHtml(d.elapsed_ms)} ms)</small><strong>${Number(d.total_rows)} hồ sơ</strong></div>
-    <div class="kpi-cell"><small>Ô bẩn tự dọn ('?' &amp; khoảng trắng)</small><strong style="color:var(--indigo)">${Number(da.qmark_missing_replaced ?? 0)} dấu '?' / ${Number(da.whitespace_cells_trimmed ?? 0)} ô</strong></div>
-    <div class="kpi-cell"><small>Phân lớp &gt;50K / Tiếp cận</small><strong style="color:var(--high)">${Number(d.label_counts[">50K"] || 0)} KH</strong></div>
-    <div class="kpi-cell"><small>Lãi ròng dự kiến (AI)</small><strong style="color:var(--high)">${fmtMoney(roi.expected_net_profit_usd, true)}</strong></div>
-    <div class="kpi-cell"><small>Vượt trội so với gọi đại trà</small><strong style="color:var(--ochre)">${fmtMoney(roi.profit_uplift_usd, true)}</strong></div>
+    <div class="kpi-cell"><small>Ô bẩn tự dọn ('?' &amp; khoảng trắng)</small><strong style="color:var(--primary)">${Number(da.qmark_missing_replaced ?? 0)} dấu '?' / ${Number(da.whitespace_cells_trimmed ?? 0)} ô</strong></div>
+    <div class="kpi-cell"><small>Phân lớp &gt;50K / Tiếp cận</small><strong style="color:var(--success)">${Number(d.label_counts[">50K"] || 0)} KH</strong></div>
+    <div class="kpi-cell"><small>Lãi ròng dự kiến (AI)</small><strong style="color:var(--success)">${fmtMoney(roi.expected_net_profit_usd, true)}</strong></div>
+    <div class="kpi-cell"><small>Vượt trội so với gọi đại trà</small><strong style="color:var(--accent-bright)">${fmtMoney(roi.profit_uplift_usd, true)}</strong></div>
   `;
 
   document.querySelector("#p-batch-table tbody").innerHTML = d.preview.map((r) => `
