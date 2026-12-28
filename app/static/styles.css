@@ -37,7 +37,7 @@
   color-scheme: dark;
 }
 
-[data-theme="light"] {
+html[data-theme="light"] {
   --bg: #f8faf6;
   --surface-low: #ffffff;
   --surface: #f2f4f1;
@@ -213,6 +213,7 @@ button, input, select { font-family: inherit; }
   border: 1px solid var(--line);
   border-radius: 14px;
   padding: 18px 20px;
+  min-width: 0;
 }
 .card-title {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -235,13 +236,13 @@ button, input, select { font-family: inherit; }
 
 /* Tables */
 .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
-table { width: 100%; border-collapse: collapse; font-size: 0.77rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.74rem; }
 th {
   background: var(--surface); color: var(--muted);
-  font-size: 0.69rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;
-  text-align: left; padding: 8px 7px; border-bottom: 1px solid var(--line); white-space: nowrap;
+  font-size: 0.67rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.025em;
+  text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--line); white-space: nowrap;
 }
-td { padding: 7px 7px; border-bottom: 1px solid var(--line); color: var(--ink); font-variant-numeric: tabular-nums; }
+td { padding: 6.5px 6px; border-bottom: 1px solid var(--line); color: var(--ink); font-variant-numeric: tabular-nums; }
 tbody tr:last-child td { border-bottom: 0; }
 tbody tr:hover { background: var(--surface); }
 tr.highlight-champ { background: var(--success-soft) !important; }
@@ -253,7 +254,32 @@ tr.highlight-champ td { color: var(--ink); font-weight: 600; }
 }
 .pill.HIGH, .pill.OK, .pill.AFFLUENT { background: var(--success-soft); color: var(--success); }
 .pill.TARGET { background: var(--warning-soft); color: var(--warning); }
+.pill.WARN { background: var(--error-soft); color: var(--error); }
 .pill.LOW, .pill.NURTURE, .pill.MASS { background: var(--surface-high); color: var(--ink-2); }
+
+.campaign-subbox {
+  background: var(--surface);
+  border: 1px solid rgba(181, 131, 40, 0.42);
+  border-radius: 10px;
+  padding: 11px 13px;
+  margin-bottom: 13px;
+}
+.campaign-subhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+.campaign-submeta {
+  font-size: 0.75rem;
+  color: var(--ink-2);
+  line-height: 1.45;
+}
 
 /* Holdout Tester Controls */
 .holdout-bar, .preset-bar, .whatif-bar {
@@ -372,4 +398,12 @@ tr.highlight-champ td { color: var(--ink); font-weight: 600; }
   .sidebar { width: 100%; height: auto; position: static; border-right: 0; border-bottom: 1px solid var(--line); }
   .nav-tabs { flex-direction: row; flex-wrap: wrap; }
   .tab-btn { width: auto; }
+}
+@media (max-width: 640px) {
+  .shell { padding: 14px 12px 32px; }
+  .page-head h1 { font-size: 1.42rem; }
+  .hero-kpis { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .shap-row { grid-template-columns: 1fr 0.8fr 56px; }
+  .upload-zone input[type="file"] { max-width: 100%; }
 }

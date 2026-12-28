@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PaySense AI | Dự báo Phân khúc Thu nhập &amp; Tối ưu Chiến dịch</title>
+  <title>PaySense AI | Phân lớp thu nhập cá nhân (&gt;50K vs ≤50K USD/năm)</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -36,7 +36,7 @@
         </div>
         <div>
           <div class="brand-name">PaySense AI</div>
-          <div class="brand-sub">Wealth &amp; Income Intelligence</div>
+          <div class="brand-sub">Phân lớp thu nhập cá nhân</div>
         </div>
       </a>
 
@@ -45,7 +45,7 @@
         <nav class="nav-tabs" aria-label="Điều hướng chính">
           <button type="button" class="nav-tab active" data-view="overview" onclick="switchView('overview')">
             <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-            <span>Tổng quan hồ sơ</span>
+            <span>Kết quả phân lớp</span>
           </button>
           <button type="button" class="nav-tab" data-view="assess" onclick="switchView('assess')">
             <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
@@ -53,11 +53,11 @@
           </button>
           <button type="button" class="nav-tab" data-view="simulator" onclick="switchView('simulator')">
             <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-            <span>Mô phỏng sự nghiệp</span>
+            <span>Thử thay đổi hồ sơ</span>
           </button>
           <button type="button" class="nav-tab" data-view="batch" onclick="switchView('batch')">
             <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-            <span>Chiến dịch CSV</span>
+            <span>Phân lớp hàng loạt</span>
           </button>
         </nav>
       </div>
@@ -65,7 +65,7 @@
       <div class="sidebar-divider"></div>
 
       <div>
-        <div class="nav-section-lbl">Thẩm định học thuật</div>
+        <div class="nav-section-lbl">Kiểm chứng học thuật</div>
         <a class="lab-cta" href="/lab">
           <span>So sánh 15 Mô hình</span>
           <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
@@ -76,10 +76,13 @@
     <div class="sidebar-foot">
       <div class="util-row">
         <span class="util-lbl">Tiền tệ</span>
-        <div class="seg-group" role="group" aria-label="Đơn vị tiền tệ">
+        <div class="seg-group" role="group" aria-label="Đơn vị tiền tệ hiển thị">
           <button type="button" class="seg-btn curr-btn active" data-curr="USD" onclick="setCurrency('USD')">USD</button>
           <button type="button" class="seg-btn curr-btn" data-curr="VND" onclick="setCurrency('VND')">VND</button>
         </div>
+      </div>
+      <div class="sidebar-note" id="curr-rate-note">
+        Tỷ giá minh họa 25.000 VND/USD (chỉ quy đổi hiển thị, không đổi mô hình).
       </div>
 
       <div class="util-row">
@@ -90,9 +93,9 @@
         </div>
       </div>
 
-      <div class="model-pill tabular">
+      <div class="model-pill tabular" id="sidebar-model-pill">
         <span class="live-dot" aria-hidden="true"></span>
-        <span>XGBoost I 1.1 · 87,83%</span>
+        <span>XGBoost I 1.1 · t=0,50</span>
       </div>
     </div>
   </aside>
@@ -104,78 +107,103 @@
     <main class="shell">
 
       <!-- =============================================================
-           VIEW 1: TỔNG QUAN HỒ SƠ (DARK PRIVATE BANKING STUDIO BENTO)
+           VIEW 1: KẾT QUẢ PHÂN LỚP THU NHẬP CÁ NHÂN
+           Thứ tự: (1) Đề tài & phạm vi -> (2) Hồ sơ đầu vào ->
+                   (3) Xác suất & Nhãn chuẩn t=0,50 -> (4) Yếu tố SHAP ->
+                   (5) Đặc trưng & Thử/Hàng loạt -> (6) Ứng dụng chiến dịch minh họa
            ============================================================= -->
       <section id="view-overview" class="view active">
 
-        <!-- Executive Active Profile & Quick Presets Strip -->
+        <!-- 1. TOPIC & DATA SCOPE HEADER -->
+        <header class="topic-hero">
+          <div class="topic-hero-copy">
+            <div class="topic-kicker">
+              <span class="kicker-pill">ĐỀ TÀI 02 · PHÂN LỚP NHỊ PHÂN</span>
+              <span class="kicker-meta tabular">2 lớp: &gt;50K vs ≤50K USD/năm · US Census 1994</span>
+            </div>
+            <h1>PaySense AI — Phân lớp thu nhập cá nhân</h1>
+            <p>
+              Dự đoán nhóm thu nhập <strong>&gt;50.000</strong> hoặc <strong>≤50.000 USD/năm</strong> từ thông tin nhân khẩu, học vấn và nghề nghiệp.
+              Mô hình học từ dữ liệu Census Mỹ (1994); không dự đoán chính xác số tiền lương và chưa được kiểm định cho thị trường Việt Nam.
+            </p>
+          </div>
+          <div class="head-actions no-print">
+            <button type="button" class="btn btn-secondary" onclick="window.print()">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              <span>In báo cáo</span>
+            </button>
+            <button type="button" class="btn btn-primary" onclick="switchView('assess')">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Nhập hồ sơ mới</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- 2. ACTIVE INPUT PROFILE & QUICK SAMPLES STRIP -->
         <div class="profile-strip">
           <div class="strip-top">
             <div class="client-ident">
               <div class="client-avatar" id="ctx-avatar" aria-hidden="true">Đ</div>
               <div>
                 <div class="client-title-row">
-                  <h1 id="ctx-name">Trần Hải Đăng</h1>
-                  <span class="gold-badge AFFLUENT" id="ctx-tier-badge">AFFLUENT</span>
+                  <h2 id="ctx-name">Trần Hải Đăng</h2>
+                  <span class="demo-name-pill" id="ctx-demo-note">Tên hiển thị minh họa</span>
+                  <span class="std-class-badge HIGH" id="ctx-std-badge">Nhãn chuẩn (t=0,50): &gt;50K</span>
                 </div>
-                <p class="client-meta" id="ctx-meta">Đang tải hồ sơ thu nhập &amp; nghề nghiệp...</p>
+                <p class="client-meta" id="ctx-meta">Đang tải hồ sơ đầu vào...</p>
+                <p class="client-scope-note">
+                  Tên hiển thị là tên minh họa để dễ đối chiếu; dữ liệu gốc US Census 1994 không chứa danh tính người Việt.
+                </p>
               </div>
             </div>
-
-            <div class="head-actions no-print">
-              <button type="button" class="btn btn-secondary" onclick="window.print()">
-                <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-                <span>In báo cáo</span>
-              </button>
-              <button type="button" class="btn btn-primary" onclick="switchView('assess')">
-                <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                <span>Nhập hồ sơ mới</span>
-              </button>
-            </div>
+            <span class="meta-pill tabular" id="ov-latency">Sẵn sàng</span>
           </div>
 
           <div class="strip-presets no-print">
             <div class="preset-group" role="group" aria-label="Chọn nhanh hồ sơ mẫu">
-              <span class="preset-lbl">Hồ sơ nhanh:</span>
+              <span class="preset-lbl">Hồ sơ mẫu:</span>
               <button type="button" class="preset-btn active" data-preset="Affluent" onclick="loadQuickPreset('Affluent')">
-                <span class="dot high" aria-hidden="true"></span>Thu nhập cao (&gt;50K)
+                <span class="dot high" aria-hidden="true"></span>Mẫu &gt;50K
               </button>
               <button type="button" class="preset-btn" data-preset="Borderline" onclick="loadQuickPreset('Borderline')">
-                <span class="dot mid" aria-hidden="true"></span>Vùng tiềm năng (Ranh giới)
+                <span class="dot mid" aria-hidden="true"></span>Mẫu ranh giới (p≈38%)
               </button>
               <button type="button" class="preset-btn" data-preset="Standard" onclick="loadQuickPreset('Standard')">
-                <span class="dot low" aria-hidden="true"></span>Thu nhập phổ thông (≤50K)
+                <span class="dot low" aria-hidden="true"></span>Mẫu ≤50K
               </button>
               <button type="button" class="preset-btn" data-preset="Random" onclick="loadRandomCustomer()">
                 <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
                 Ngẫu nhiên Holdout
               </button>
             </div>
-            <span class="meta-pill tabular" id="ov-latency">Sẵn sàng</span>
+            <div class="quick-nav-links">
+              <button type="button" class="btn btn-ghost btn-xs" onclick="switchView('simulator')">Thử thay đổi hồ sơ</button>
+              <button type="button" class="btn btn-ghost btn-xs" onclick="switchView('batch')">Phân lớp hàng loạt CSV</button>
+            </div>
           </div>
         </div>
 
-        <!-- 12-COLUMN PRIVATE BANKING STUDIO CORE -->
+        <!-- 3 & 4. CORE CLASSIFICATION + TREESHAP + 6. ILLUSTRATIVE CAMPAIGN EXTENSION -->
         <div class="studio-grid">
 
-          <!-- COL 1 (4 cols): Luminous Arc Gauge & Bayes Profit Toggle -->
+          <!-- COL 1 (4 cols): Standard Income Classification (Fixed t = 0.50) -->
           <article class="bento-card col-gauge">
             <div>
               <div class="pane-head">
                 <div>
-                  <h2 class="pane-title">Xác suất thu nhập &gt;50.000 USD/năm</h2>
-                  <p class="pane-sub">Phân lớp nhị phân thời gian thực · XGBoost I 1.1</p>
+                  <h2 class="pane-title">Xác suất P(thu nhập &gt;50K) &amp; Nhãn chuẩn</h2>
+                  <p class="pane-sub">Phân lớp nhị phân cố định tại ngưỡng chuẩn t = 0,50 · XGBoost I 1.1</p>
                 </div>
-                <span class="meta-pill tabular" id="ov-mode-chip">Ngưỡng 0,50</span>
+                <span class="meta-pill tabular" id="ov-mode-chip">Ngưỡng chuẩn 0,50</span>
               </div>
 
               <div class="gauge-wrap" aria-live="polite">
                 <svg class="gauge-svg" viewBox="0 0 300 184" role="img" aria-label="Đồng hồ xác suất thu nhập trên 50 nghìn USD">
                   <path d="M 30 148 A 120 120 0 0 1 270 148" fill="none" stroke="var(--gauge-track)" stroke-width="14" stroke-linecap="round" />
                   <path id="gauge-arc" class="gauge-arc" d="M 30 148 A 120 120 0 0 1 270 148" fill="none" stroke="#99d3ba" stroke-width="14" stroke-linecap="round" stroke-dasharray="377" stroke-dashoffset="377" />
-                  <!-- Bayes 29.2% champagne-gold tick & Standard 50% tick -->
+                  <!-- Bayes 29.17% reference tick & Standard 50% classification tick -->
                   <line x1="77" y1="53" x2="71" y2="46" stroke="#b58328" stroke-width="2.5" stroke-linecap="round" />
-                  <line x1="150" y1="28" x2="150" y2="18" stroke="var(--gauge-std-tick)" stroke-width="2" stroke-linecap="round" />
+                  <line x1="150" y1="28" x2="150" y2="18" stroke="var(--gauge-std-tick)" stroke-width="2.2" stroke-linecap="round" />
                   <circle id="gauge-dot" class="gauge-dot" cx="30" cy="148" r="6.5" fill="var(--gauge-dot-fill)" stroke="#99d3ba" stroke-width="2.6" />
                   <text x="150" y="114" text-anchor="middle" class="gauge-val tabular" id="ov-prob-num">--%</text>
                   <text x="150" y="140" text-anchor="middle" class="gauge-sub-lbl" id="ov-label-txt" fill="#99d3ba">Đang phân tích...</text>
@@ -183,7 +211,7 @@
                   <text x="150" y="11" text-anchor="middle" class="gauge-tick tabular">50%</text>
                   <text x="272" y="176" text-anchor="middle" class="gauge-tick tabular">100%</text>
                 </svg>
-                <span class="tier-chip HIGH" id="ov-tier-chip">Đang phân hạng...</span>
+                <span class="tier-chip HIGH" id="ov-tier-chip">Nhãn thu nhập (t=0,50): --</span>
               </div>
 
               <div class="prob-block">
@@ -196,21 +224,21 @@
                   <span class="p-lo">≤50K/năm: <strong id="p-low-val">--%</strong></span>
                 </div>
                 <div class="thresh-legend tabular">
-                  <span class="bayes-mark">Ngưỡng Bayes: 29,2%</span>
-                  <span>Ngưỡng chuẩn: 50,0%</span>
+                  <span>Ngưỡng chuẩn t = 50,0%</span>
+                  <span class="bayes-mark">Mốc chiến dịch Bayes: 29,17%</span>
                 </div>
               </div>
             </div>
 
-            <div class="mode-box no-print">
-              <div class="mode-copy">
-                <strong>Tối ưu Lợi nhuận Mô phỏng (Bayes t* = 0,29)</strong>
-                <span>Mở rộng nhận diện &gt;50K (Recall 84,6%), lãi mô phỏng +$13.323 / 1.000 KH (giả định biên $120, chi phí $35)</span>
+            <div class="scope-box">
+              <div class="scope-row tabular">
+                <span>Chỉ số xác suất (p × 100)</span>
+                <strong id="ov-score-100">-- / 100</strong>
               </div>
-              <label class="toggle" title="Bật hoặc tắt ngưỡng tối ưu lợi nhuận Bayes">
-                <input type="checkbox" id="ov-profit-opt" onchange="toggleProfitMode()" />
-                <span class="toggle-track"></span>
-              </label>
+              <p class="scope-caption">
+                Chỉ số này bằng xác suất P(&gt;50K) nhân 100 — không phải điểm tín dụng, mức lương cụ thể hay xếp hạng tài sản.
+                Nhãn chuẩn <strong>t = 0,50</strong> không đổi khi bật/tắt chiến dịch minh họa.
+              </p>
             </div>
           </article>
 
@@ -219,14 +247,14 @@
             <div>
               <div class="pane-head" style="margin-bottom:14px;">
                 <div>
-                  <h2 class="pane-title">Yếu tố đẩy lên hoặc kéo giảm xác suất &gt;50K</h2>
-                  <p class="pane-sub">Đóng góp cục bộ TreeSHAP trên thang log-odds (không hàm ý nhân quả)</p>
+                  <h2 class="pane-title">Các yếu tố đóng góp vào dự đoán</h2>
+                  <p class="pane-sub">Đóng góp cục bộ TreeSHAP trên thang log-odds (không phải điểm % xác suất, không hàm ý nhân quả)</p>
                 </div>
               </div>
 
               <div class="shap-group-lbl up">
                 <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-                <span>Đẩy vượt mốc $50K</span>
+                <span>Đóng góp tăng dự đoán &gt;50K</span>
               </div>
               <div id="shap-helping"></div>
             </div>
@@ -234,44 +262,67 @@
             <div class="shap-down-box">
               <div class="shap-group-lbl down" style="margin-bottom:8px;">
                 <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
-                <span>Kéo dưới mốc $50K</span>
+                <span>Đóng góp giảm dự đoán &gt;50K</span>
               </div>
               <div id="shap-hurting"></div>
             </div>
           </article>
 
-          <!-- COL 3 (4 cols): Private Banking Advisory Decision Panel -->
+          <!-- COL 3 (4 cols): Illustrative Campaign Extension (Decoupled from t=0.50 Label) -->
           <article class="advisory-card col-advisory AFFLUENT" id="adv-banner">
             <div>
+              <div class="adv-eyebrow">Ứng dụng minh họa · Lựa chọn khách hàng tiếp cận</div>
               <div class="adv-top">
-                <span class="adv-pill" id="adv-tier-code">AFFLUENT</span>
-                <span class="adv-roi tabular" id="adv-roi-val">Lợi nhuận kỳ vọng: --</span>
+                <span class="adv-decision-pill YES" id="adv-selected-pill">Chọn tiếp cận: Có</span>
+                <span class="adv-pill" id="adv-tier-code" title="Nhóm hành động minh họa, không phải 4 lớp thu nhập">AFFLUENT</span>
               </div>
-              <h2 class="adv-title" id="adv-title">Đang xây dựng phương án tiếp cận...</h2>
+              <h2 class="adv-title" id="adv-title">Đang tính quyết định chiến dịch minh họa...</h2>
               <p class="adv-desc" id="adv-desc"></p>
             </div>
 
-            <div class="adv-kpis tabular">
-              <div class="adv-kv">
-                <span>Kênh tiếp cận đề xuất</span>
-                <strong id="adv-channel">--</strong>
+            <div class="adv-controls">
+              <div class="mode-box adv-mode-box no-print">
+                <div class="mode-copy">
+                  <strong>Ngưỡng chiến dịch Bayes (29,17%)</strong>
+                  <span>Chỉ đổi quyết định chọn tiếp cận &amp; nhóm hành động; giữ nguyên p, SHAP và nhãn chuẩn t=0,50</span>
+                </div>
+                <label class="toggle" title="Bật/tắt ngưỡng chiến dịch Bayes (29,17%)">
+                  <input type="checkbox" id="ov-profit-opt" onchange="toggleProfitMode()" />
+                  <span class="toggle-track"></span>
+                </label>
               </div>
-              <div class="adv-kv">
-                <span>Chuẩn lương ngành (BLS)</span>
-                <strong id="adv-bls">--</strong>
+
+              <div class="adv-kpis tabular">
+                <div class="adv-kv">
+                  <span>Ngưỡng chiến dịch</span>
+                  <strong id="adv-thresh">50,00% (Chuẩn)</strong>
+                </div>
+                <div class="adv-kv">
+                  <span>Lợi ích kỳ vọng nếu tiếp cận</span>
+                  <strong id="adv-roi-val">--</strong>
+                </div>
+                <div class="adv-kv">
+                  <span>Kênh gợi ý</span>
+                  <strong id="adv-channel">--</strong>
+                </div>
+                <div class="adv-kv">
+                  <span>Tham chiếu nghề</span>
+                  <strong id="adv-bls">--</strong>
+                </div>
               </div>
-              <div class="adv-kv">
-                <span>Ngưỡng ra quyết định</span>
-                <strong id="adv-thresh">50,0%</strong>
-              </div>
+
+              <p class="adv-assumption-note">
+                Giả định mô phỏng: lợi ích trước chi phí kỳ vọng điều kiện Y=1 (&gt;50K) là $120, điều kiện Y=0 là $0, chi phí tiếp cận $35/hồ sơ (p × $120 − $35).
+                AFFLUENT/TARGET/NURTURE/MASS là nhóm hành động minh họa, không phải 4 lớp thu nhập và không phải xác suất mua hàng hay lợi nhuận thực đo.
+              </p>
             </div>
           </article>
         </div>
 
-        <!-- ROW 2: 6 PROFILE PILLARS (6-COLUMN STUDIO STRIP) -->
+        <!-- 5. FEATURE GROUPS USED FOR PREDICTION (6-COLUMN STRIP) -->
         <div class="section-bar">
-          <h2>6 trụ cột hồ sơ quyết định thu nhập</h2>
-          <p>Nhấn vào từng thẻ để xem diễn giải thống kê mẫu Census 1994 &amp; chỉ số tham chiếu ngoại sinh (BLS/World Bank) · Đổi USD/VND chỉ quy đổi đơn vị tiền</p>
+          <h2>Các nhóm đặc trưng dùng để dự đoán</h2>
+          <p>Nhấn từng thẻ để xem thống kê mẫu Census 1994 &amp; giới hạn dữ liệu · Tỷ giá minh họa 25.000 VND/USD chỉ quy đổi hiển thị</p>
         </div>
 
         <div class="pillars-matrix">
@@ -307,7 +358,7 @@
             <div class="pc-head">
               <span class="pc-lbl">
                 <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-                Nghề (BLS)
+                Tham chiếu nghề
               </span>
               <span class="st-pill high" id="pm-occ-st">--</span>
             </div>
@@ -321,7 +372,7 @@
             <div class="pc-head">
               <span class="pc-lbl">
                 <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-                Đầu tư vốn
+                Thu nhập vốn
               </span>
               <span class="st-pill high" id="pm-cap-st">--</span>
             </div>
@@ -335,7 +386,7 @@
             <div class="pc-head">
               <span class="pc-lbl">
                 <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                Cường độ
+                Giờ làm / tuần
               </span>
               <span class="st-pill high" id="pm-hrs-st">--</span>
             </div>
@@ -349,7 +400,7 @@
             <div class="pc-head">
               <span class="pc-lbl">
                 <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                Kinh nghiệm
+                Tuổi–Học vấn
               </span>
               <span class="st-pill high" id="pm-exp-st">--</span>
             </div>
@@ -360,16 +411,16 @@
           </button>
         </div>
 
-        <!-- ROW 3: RECOMMENDATIONS & HISTORY -->
+        <!-- ROW 3: PROFILE INTERPRETATIONS & HISTORY -->
         <div class="bottom-grid">
           <div class="panel">
             <div class="panel-head">
               <div>
-                <h3>Gợi ý nâng bậc thu nhập &amp; tư vấn</h3>
-                <p>Đề xuất cá nhân hóa dựa trên cấu trúc đặc trưng hồ sơ</p>
+                <h3>Diễn giải hồ sơ và kết quả dự đoán</h3>
+                <p>Quan hệ thống kê quan sát từ mẫu Census 1994 (không phải lời khuyên nghề nghiệp hay đầu tư cá nhân)</p>
               </div>
               <button type="button" class="btn btn-secondary no-print" style="min-height:34px; padding:5px 12px; font-size:0.78rem;" onclick="switchView('simulator')">
-                Thử mô phỏng
+                Thử thay đổi hồ sơ
               </button>
             </div>
             <ul class="rec-list" id="ov-rec-list"></ul>
@@ -378,8 +429,8 @@
           <div class="panel">
             <div class="panel-head">
               <div>
-                <h3>Lịch sử đánh giá gần đây</h3>
-                <p>Chọn một dòng để mở lại kết quả đã phân tích</p>
+                <h3>Lịch sử phân lớp gần đây</h3>
+                <p>Tách riêng nhãn thu nhập chuẩn (t=0,50) và quyết định tiếp cận · Nhấn một dòng để mở lại</p>
               </div>
               <button type="button" class="btn btn-ghost no-print" style="min-height:34px; padding:5px 11px; font-size:0.78rem;" onclick="clearHistory()">
                 Xóa lịch sử
@@ -392,8 +443,8 @@
                     <th>Thời gian</th>
                     <th>Hồ sơ</th>
                     <th>XS &gt;50K</th>
-                    <th>Kết quả</th>
-                    <th>Phân khúc</th>
+                    <th>Nhãn (t=0,50)</th>
+                    <th>Tiếp cận</th>
                   </tr>
                 </thead>
                 <tbody id="history-tbody">
@@ -411,11 +462,12 @@
       <section id="view-assess" class="view">
         <div class="page-head">
           <div>
-            <h1>Nhập hồ sơ dự báo thu nhập mới</h1>
-            <p>Hoàn tất 3 bước thông tin nhân khẩu, nghề nghiệp và đầu tư tài sản để hệ thống tính xác suất vượt mốc 50.000 USD/năm.</p>
+            <h1>Nhập hồ sơ dự đoán nhóm thu nhập</h1>
+            <p>Hoàn tất 3 bước thông tin nhân khẩu, nghề nghiệp và thu nhập vốn để tính xác suất P(thu nhập &gt;50K) và phân lớp tại ngưỡng chuẩn t = 0,50.</p>
           </div>
           <div class="head-actions">
             <button type="button" class="btn btn-secondary" onclick="loadQuickPreset('Affluent')">Điền mẫu &gt;50K</button>
+            <button type="button" class="btn btn-secondary" onclick="loadQuickPreset('Borderline')">Điền mẫu ranh giới</button>
             <button type="button" class="btn btn-secondary" onclick="loadQuickPreset('Standard')">Điền mẫu ≤50K</button>
           </div>
         </div>
@@ -425,15 +477,15 @@
             <div class="stepper" role="tablist">
               <button type="button" class="step-tab active" data-step="1" onclick="goStep(1)">
                 <span class="step-idx">1</span>
-                <div><strong>Nhân khẩu &amp; Học vấn</strong><small>Tuổi, bằng cấp, hôn nhân</small></div>
+                <div><strong>Nhân khẩu &amp; Học vấn</strong><small>Tuổi, mã bậc học, hôn nhân</small></div>
               </button>
               <button type="button" class="step-tab" data-step="2" onclick="goStep(2)">
                 <span class="step-idx">2</span>
-                <div><strong>Nghề nghiệp &amp; Giờ làm</strong><small>Khu vực, nhóm nghề, quốc gia</small></div>
+                <div><strong>Nghề nghiệp &amp; Giờ làm</strong><small>Khu vực, nhóm nghề, quốc gia gốc</small></div>
               </button>
               <button type="button" class="step-tab" data-step="3" onclick="goStep(3)">
                 <span class="step-idx">3</span>
-                <div><strong>Đầu tư Tài sản</strong><small>Capital Gain &amp; Capital Loss</small></div>
+                <div><strong>Thu nhập vốn</strong><small>Capital Gain &amp; Capital Loss</small></div>
               </button>
             </div>
 
@@ -444,26 +496,26 @@
               <div class="step-pane active" id="step-pane-1">
                 <div class="f-grid">
                   <div class="f-group">
-                    <label for="f-name">Họ và tên khách hàng</label>
-                    <input type="text" id="f-name" name="Customer_Name" value="Trần Hải Đăng" placeholder="Nhập họ tên" />
+                    <label for="f-name">Tên hiển thị <small>(chỉ để minh họa trên UI)</small></label>
+                    <input type="text" id="f-name" name="Customer_Name" value="Trần Hải Đăng" placeholder="Nhập tên minh họa hoặc mã hồ sơ" />
                   </div>
                   <div class="f-group">
                     <label for="f-age">Độ tuổi <small>(17 – 90)</small></label>
                     <input type="number" id="f-age" name="age" value="44" min="17" max="90" required />
                   </div>
                   <div class="f-group">
-                    <label for="f-edu">Trình độ học vấn <small>(Bậc 1 – 16)</small></label>
+                    <label for="f-edu">Mã bậc học vấn <small>(Thứ tự 1 – 16, không phải số năm học)</small></label>
                     <select id="f-edu" name="education_num">
-                      <option value="16">Tiến sĩ (Doctorate — 16)</option>
-                      <option value="15">Trường chuyên ngành (Prof-school — 15)</option>
-                      <option value="14" selected>Thạc sĩ (Masters — 14)</option>
-                      <option value="13">Đại học (Bachelors — 13)</option>
-                      <option value="12">Cao đẳng học thuật (Assoc-acdm — 12)</option>
-                      <option value="11">Cao đẳng nghề (Assoc-voc — 11)</option>
-                      <option value="10">Đang học ĐH (Some-college — 10)</option>
-                      <option value="9">Tốt nghiệp THPT (HS-grad — 9)</option>
-                      <option value="7">Lớp 11 (11th — 7)</option>
-                      <option value="5">Lớp 9 (9th — 5)</option>
+                      <option value="16">Tiến sĩ (Doctorate — mã 16)</option>
+                      <option value="15">Trường chuyên ngành (Prof-school — mã 15)</option>
+                      <option value="14" selected>Thạc sĩ (Masters — mã 14)</option>
+                      <option value="13">Đại học (Bachelors — mã 13)</option>
+                      <option value="12">Cao đẳng học thuật (Assoc-acdm — mã 12)</option>
+                      <option value="11">Cao đẳng nghề (Assoc-voc — mã 11)</option>
+                      <option value="10">Đang học ĐH (Some-college — mã 10)</option>
+                      <option value="9">Tốt nghiệp THPT (HS-grad — mã 9)</option>
+                      <option value="7">Lớp 11 (11th — mã 7)</option>
+                      <option value="5">Lớp 9 (9th — mã 5)</option>
                     </select>
                   </div>
                   <div class="f-group">
@@ -490,7 +542,7 @@
                     </select>
                   </div>
                   <div class="f-group">
-                    <label for="f-sex">Giới tính</label>
+                    <label for="f-sex">Giới tính <small>(thuộc tính trong mẫu Census)</small></label>
                     <select id="f-sex" name="sex">
                       <option value="Male" selected>Nam (Male)</option>
                       <option value="Female">Nữ (Female)</option>
@@ -507,7 +559,7 @@
               <div class="step-pane" id="step-pane-2">
                 <div class="f-grid">
                   <div class="f-group">
-                    <label for="f-occ">Nhóm nghề nghiệp <small>(Ghép chuẩn BLS)</small></label>
+                    <label for="f-occ">Nhóm nghề nghiệp <small>(ánh xạ mức tham chiếu nghề tĩnh)</small></label>
                     <select id="f-occ" name="occupation">
                       <option value="Exec-managerial" selected>Quản lý điều hành (Exec-managerial)</option>
                       <option value="Prof-specialty">Chuyên gia / Kỹ sư / Bác sĩ (Prof-specialty)</option>
@@ -541,7 +593,7 @@
                     <input type="number" id="f-hrs" name="hours_per_week" value="48" min="1" max="99" required />
                   </div>
                   <div class="f-group">
-                    <label for="f-ctry">Quốc gia gốc <small>(Ghép GDP World Bank)</small></label>
+                    <label for="f-ctry">Quốc gia gốc <small>(trong mẫu khảo sát Mỹ)</small></label>
                     <select id="f-ctry" name="native_country">
                       <option value="United-States" selected>Hoa Kỳ (United-States)</option>
                       <option value="Canada">Canada</option>
@@ -550,14 +602,14 @@
                       <option value="Japan">Nhật Bản (Japan)</option>
                       <option value="India">Ấn Độ (India)</option>
                       <option value="China">Trung Quốc (China)</option>
-                      <option value="Vietnam">Việt Nam (Vietnam)</option>
+                      <option value="Vietnam">Việt Nam (Vietnam — người gốc Việt trong mẫu Mỹ)</option>
                       <option value="Philippines">Philippines</option>
                       <option value="Mexico">Mexico</option>
                       <option value="Unknown">Khác / Chưa rõ</option>
                     </select>
                   </div>
                   <div class="f-group span-2">
-                    <label for="f-race">Nhóm nhân khẩu học (Race)</label>
+                    <label for="f-race">Nhóm nhân khẩu học (Race — thuộc tính nhạy cảm trong Census)</label>
                     <select id="f-race" name="race">
                       <option value="White" selected>White</option>
                       <option value="Asian-Pac-Islander">Asian-Pac-Islander</option>
@@ -567,9 +619,12 @@
                     </select>
                   </div>
                 </div>
+                <p class="footnote">
+                  Lưu ý phạm vi: <code>native_country</code> là quốc gia gốc của người trả lời trong khảo sát Mỹ 1994 — chọn Vietnam không chuyển mô hình sang dự đoán thu nhập người đang sinh sống tại Việt Nam.
+                </p>
                 <div class="step-nav">
                   <button type="button" class="btn btn-secondary" onclick="goStep(1)">Quay lại</button>
-                  <button type="button" class="btn btn-dark" onclick="goStep(3)">Tiếp tục: Đầu tư Tài sản</button>
+                  <button type="button" class="btn btn-dark" onclick="goStep(3)">Tiếp tục: Thu nhập vốn</button>
                 </div>
               </div>
 
@@ -586,11 +641,11 @@
                   </div>
                 </div>
                 <p class="footnote" style="margin-top:12px;">
-                  Lưu ý: Trong dữ liệu điều tra dân số Mỹ, chỉ 8,3% cá nhân có lãi đầu tư (Capital Gain &gt; 0) nhưng tỷ lệ đạt thu nhập trên 50.000 USD/năm ở nhóm này vọt lên 61,8% (chạm trần $99.999 đạt 100%).
+                  Ghi chú thống kê mẫu US Census 1994: chỉ 8,3% hồ sơ có Capital Gain &gt; 0 nhưng tỷ lệ quan sát đạt &gt;50K ở nhóm này là 61,8% (chạm trần $99.999 đạt 100%).
                 </p>
                 <div class="step-nav">
                   <button type="button" class="btn btn-secondary" onclick="goStep(2)">Quay lại</button>
-                  <button type="submit" class="btn btn-primary" id="btn-submit-assess">Dự báo thu nhập ngay</button>
+                  <button type="submit" class="btn btn-primary" id="btn-submit-assess">Dự đoán nhóm thu nhập</button>
                 </div>
               </div>
             </form>
@@ -599,20 +654,23 @@
           <div class="panel">
             <div class="panel-head">
               <div>
-                <h3>Tóm tắt hồ sơ tức thời</h3>
-                <p>Cập nhật tự động khi bạn điều chỉnh thông tin</p>
+                <h3>Tóm tắt đầu vào tức thời</h3>
+                <p>Cập nhật tự động khi bạn điều chỉnh thông tin hồ sơ</p>
               </div>
             </div>
             <div class="sum-grid tabular">
-              <div class="sum-cell"><span>Kinh nghiệm ước tính</span><strong id="live-exp">-- năm</strong></div>
+              <div class="sum-cell"><span>Chỉ số tuổi–học vấn</span><strong id="live-exp">--</strong></div>
               <div class="sum-cell"><span>Giờ làm / tuần</span><strong id="live-hrs">-- giờ</strong></div>
               <div class="sum-cell"><span>Lợi nhuận vốn ròng</span><strong id="live-cap">--</strong></div>
               <div class="sum-cell"><span>Tình trạng hôn nhân</span><strong id="live-mar">--</strong></div>
             </div>
-            <div class="mode-box" style="margin-top:16px;">
+            <p class="footnote">
+              Chỉ số tổng hợp tuổi–học vấn = max(0, tuổi − mã học vấn − 6), giữ nguyên công thức đầu vào mô hình đã huấn luyện (không phải số năm kinh nghiệm).
+            </p>
+            <div class="mode-box" style="margin-top:14px;">
               <div class="mode-copy">
-                <strong>Áp dụng ngưỡng Bayes (0,29)</strong>
-                <span>Tối ưu lợi nhuận chiến dịch Wealth</span>
+                <strong>Ứng dụng minh họa: Ngưỡng chiến dịch Bayes (29,17%)</strong>
+                <span>Chỉ áp dụng cho quyết định chọn tiếp cận, không làm đổi nhãn thu nhập chuẩn t=0,50</span>
               </div>
               <label class="toggle">
                 <input type="checkbox" id="assess-profit-opt" onchange="syncProfitMode(this.checked)" />
@@ -624,13 +682,13 @@
       </section>
 
       <!-- =============================================================
-           VIEW 3: MÔ PHỎNG SỰ NGHIỆP (WHAT-IF)
+           VIEW 3: THỬ THAY ĐỔI HỒ SƠ (WHAT-IF)
            ============================================================= -->
       <section id="view-simulator" class="view">
         <div class="page-head">
           <div>
-            <h1>Mô phỏng kịch bản hồ sơ (What-If Scenario)</h1>
-            <p>Thử nghiệm cách xác suất dự báo của mô hình thay đổi theo kịch bản đầu vào giả định (phản ánh tương quan mẫu, không khẳng định tác động nhân quả).</p>
+            <h1>Thử thay đổi hồ sơ (What-If)</h1>
+            <p>Thay đổi giá trị đầu vào để xem xác suất dự đoán của mô hình biến đổi như thế nào (chỉ phản ánh tương quan học từ mẫu Census 1994 — không chứng minh học thêm, làm thêm hay đầu tư gây tăng thu nhập).</p>
           </div>
           <div class="head-actions">
             <button type="button" class="btn btn-secondary" onclick="resetSimulator()">Khôi phục hồ sơ gốc</button>
@@ -639,10 +697,10 @@
 
         <div class="panel">
           <div class="scenario-bar">
-            <button type="button" class="sc-chip" onclick="applySimScenario('masters')">Học lên Thạc sĩ (+2 bậc học)</button>
-            <button type="button" class="sc-chip" onclick="applySimScenario('manager')">Thăng chức Quản lý (Exec-managerial)</button>
-            <button type="button" class="sc-chip" onclick="applySimScenario('overtime')">Tăng giờ làm lên 50 giờ/tuần</button>
-            <button type="button" class="sc-chip" onclick="applySimScenario('invest')">Có lãi đầu tư $7.500/năm</button>
+            <button type="button" class="sc-chip" onclick="applySimScenario('masters')">Thử mã học vấn Thạc sĩ (14)</button>
+            <button type="button" class="sc-chip" onclick="applySimScenario('manager')">Thử nhóm nghề Quản lý</button>
+            <button type="button" class="sc-chip" onclick="applySimScenario('overtime')">Thử 50 giờ/tuần</button>
+            <button type="button" class="sc-chip" onclick="applySimScenario('invest')">Thử Capital Gain $7.500</button>
           </div>
 
           <div class="sim-layout">
@@ -652,7 +710,7 @@
                 <input type="range" id="sim-age" min="18" max="75" step="1" oninput="onSimChange()" />
               </div>
               <div class="slider-item">
-                <div class="slider-head"><span>Bậc học vấn (1–16)</span><span id="sim-edu-val" class="tabular">--</span></div>
+                <div class="slider-head"><span>Mã bậc học vấn (5–16)</span><span id="sim-edu-val" class="tabular">--</span></div>
                 <input type="range" id="sim-edu" min="5" max="16" step="1" oninput="onSimChange()" />
               </div>
               <div class="slider-item">
@@ -680,7 +738,7 @@
             <div>
               <div class="sim-compare">
                 <div class="sim-box">
-                  <small>Xác suất hiện tại</small>
+                  <small>Hồ sơ hiện tại (t=0,50)</small>
                   <div class="sim-score tabular" id="sim-cur-prob">--%</div>
                   <div style="margin-top:8px;"><span class="tag HIGH" id="sim-cur-lbl">--</span></div>
                 </div>
@@ -688,19 +746,21 @@
                   <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                 </div>
                 <div class="sim-box projected">
-                  <small>Xác suất dự kiến</small>
+                  <small>Sau khi đổi đầu vào (t=0,50)</small>
                   <div class="sim-score tabular" id="sim-new-prob">--%</div>
                   <div style="margin-top:8px;"><span class="tag HIGH" id="sim-new-lbl">--</span></div>
                 </div>
               </div>
 
               <div class="sim-delta" id="sim-delta-banner" aria-live="polite">
-                Kéo thanh trượt hoặc chọn một kịch bản sự nghiệp để xem xác suất vượt mốc $50K thay đổi.
+                Kéo thanh trượt hoặc chọn một tổ hợp thử nghiệm để xem xác suất P(&gt;50K) thay đổi theo điểm phần trăm.
               </div>
 
               <div class="sum-grid tabular" style="margin-top:14px;">
-                <div class="sum-cell"><span>Lợi nhuận kỳ vọng / KH</span><strong id="sim-roi">--</strong></div>
-                <div class="sum-cell"><span>Phân khúc tiếp cận mới</span><strong id="sim-tier">--</strong></div>
+                <div class="sum-cell"><span>Chọn tiếp cận (chiến dịch)</span><strong id="sim-selected">--</strong></div>
+                <div class="sum-cell"><span>Lợi ích kỳ vọng nếu tiếp cận</span><strong id="sim-roi">--</strong></div>
+                <div class="sum-cell"><span>Nhóm hành động minh họa</span><strong id="sim-tier">--</strong></div>
+                <div class="sum-cell"><span>Ngưỡng chiến dịch đang bật</span><strong id="sim-cthresh">--</strong></div>
               </div>
 
               <div style="margin-top:16px; display:flex; justify-content:flex-end;">
@@ -712,13 +772,13 @@
       </section>
 
       <!-- =============================================================
-           VIEW 4: CHIẾN DỊCH CSV THEO LÔ
+           VIEW 4: PHÂN LỚP HÀNG LOẠT (CSV)
            ============================================================= -->
       <section id="view-batch" class="view">
         <div class="page-head">
           <div>
-            <h1>Chấm điểm Danh sách Chiến dịch (Batch CSV)</h1>
-            <p>Tải tệp CSV dữ liệu khách hàng thô (kể cả dính dấu '?' và khoảng trắng). Hệ thống tự làm sạch, lọc tệp &gt;50K và tính lợi nhuận ròng chiến dịch.</p>
+            <h1>Phân lớp thu nhập từ CSV</h1>
+            <p>Tải tệp CSV hồ sơ nhân khẩu thô (tự dọn dấu '?' và khoảng trắng). Cột <strong>Nhãn thu nhập (t=0,50)</strong> luôn dùng ngưỡng chuẩn 0,50; phần <strong>Chọn tiếp cận</strong> và lợi nhuận mô phỏng là ứng dụng chiến dịch minh họa tách biệt.</p>
           </div>
           <div class="head-actions">
             <a class="btn btn-secondary" href="/api/sample-batch" download>Tải tệp mẫu 50 hồ sơ bẩn</a>
@@ -730,19 +790,20 @@
           <div class="alert-banner" id="p-batch-error" role="alert"></div>
 
           <div class="upload-bar">
-            <input type="file" id="p-batch-file" accept=".csv" aria-label="Chọn tệp CSV chiến dịch" />
+            <input type="file" id="p-batch-file" accept=".csv" aria-label="Chọn tệp CSV cần phân lớp thu nhập" />
             <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
               <label style="display:inline-flex; align-items:center; gap:7px; font-size:0.82rem; font-weight:600; color:var(--ink); cursor:pointer;">
-                <input type="checkbox" id="p-batch-profit-opt" checked style="width:16px; height:16px; accent-color:var(--accent);" />
-                <span>Tối ưu Lợi nhuận Bayes (t*=0,29)</span>
+                <input type="checkbox" id="p-batch-profit-opt" checked onchange="onBatchBayesToggle()" style="width:16px; height:16px; accent-color:var(--accent);" />
+                <span>Ứng dụng chiến dịch minh họa: dùng ngưỡng Bayes (29,17%) cho cột Chọn tiếp cận</span>
               </label>
-              <button type="button" class="btn btn-dark" onclick="uploadPortalBatch()">Tải lên &amp; Chấm điểm</button>
+              <button type="button" class="btn btn-dark" onclick="uploadPortalBatch()">Tải lên &amp; Phân lớp</button>
               <button type="button" class="btn btn-primary" onclick="runPortalSampleBatch()">Chạy thử 50 hồ sơ mẫu</button>
             </div>
           </div>
 
           <div id="p-batch-result" style="display:none; margin-top:20px;">
             <div class="kpi-strip-5 tabular" id="p-batch-kpis"></div>
+            <p class="footnote" id="p-batch-mode-note" style="margin:0 0 12px;"></p>
             <div class="table-wrap">
               <table id="p-batch-table">
                 <thead>
@@ -754,13 +815,17 @@
                     <th>Giờ/tuần</th>
                     <th>Capital Gain</th>
                     <th>XS &gt;50K</th>
-                    <th>Dự báo</th>
-                    <th>Phân khúc &amp; Kênh</th>
+                    <th>Nhãn thu nhập (t=0,50)</th>
+                    <th>Chọn tiếp cận</th>
+                    <th>Nhóm hành động</th>
                   </tr>
                 </thead>
                 <tbody></tbody>
               </table>
             </div>
+            <p class="footnote" style="margin-top:10px;">
+              Lưu ý: Tệp CSV xuất xuống chứa đầy đủ hai cột độc lập <code>Predicted_Salary</code> (luôn dùng ngưỡng chuẩn t=0,50) và <code>Selected_For_Campaign</code> kèm <code>Campaign_Threshold</code>. Tổng chi phí ($35/hồ sơ) và lợi nhuận ròng mô phỏng ($120 khi Y=1, $0 khi Y=0) chỉ tính trên các dòng được chọn bằng xác suất chưa làm tròn.
+            </p>
           </div>
         </div>
       </section>
@@ -769,7 +834,7 @@
 
     <footer class="footer">
       <div class="footer-inner">
-        <span>PaySense AI — Đề tài 02: Salary Prediction (MI4064 · Nhóm 01: Ngô Xuân Khoa &amp; Nguyễn Kim Chi)</span>
+        <span>PaySense AI — Đề tài 02: Phân lớp thu nhập cá nhân (&gt;50K vs ≤50K USD/năm · US Census 1994 · MI4064 Nhóm 01)</span>
         <div class="footer-links">
           <a href="/lab">So sánh 15 Mô hình</a>
           <a href="/docs" target="_blank" rel="noopener">Swagger API</a>

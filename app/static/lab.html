@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PaySense AI Model Lab | So sánh 15 Mô hình &amp; Kiểm định Công bằng</title>
+  <title>PaySense AI Model Lab | Kiểm chứng học thuật 15 Mô hình phân lớp thu nhập</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -34,12 +34,12 @@
         </div>
         <div>
           <div class="brand-name">PaySense AI</div>
-          <div class="brand-sub">AI Model Lab · 15 Models</div>
+          <div class="brand-sub">Phòng thí nghiệm · 15 Mô hình</div>
         </div>
       </a>
 
       <div>
-        <div class="nav-section-lbl">Phòng thí nghiệm AI</div>
+        <div class="nav-section-lbl">Kiểm chứng học thuật</div>
         <nav class="nav-tabs" aria-label="Điều hướng phòng thí nghiệm">
           <button type="button" class="tab-btn active" data-tab="benchmark">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
@@ -51,11 +51,11 @@
           </button>
           <button type="button" class="tab-btn" data-tab="batch">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-            <span>Làm sạch CSV lô</span>
+            <span>Phân lớp &amp; CSV lô</span>
           </button>
           <button type="button" class="tab-btn" data-tab="business">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            <span>Đóng gói &amp; SLA</span>
+            <span>Đóng gói &amp; Kiểm tra</span>
           </button>
         </nav>
       </div>
@@ -63,7 +63,7 @@
       <div class="sidebar-divider"></div>
 
       <div>
-        <div class="nav-section-lbl">Ứng dụng sản phẩm</div>
+        <div class="nav-section-lbl">Giao diện phân lớp chính</div>
         <a class="portal-link" href="/">
           <span>Quay lại PaySense AI</span>
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
@@ -81,7 +81,7 @@
       </div>
       <div class="model-pill tabular">
         <span class="live-dot" aria-hidden="true"></span>
-        <span>Holdout N = 6.508</span>
+        <span>Holdout N = 6.508 · t=0,50</span>
       </div>
     </div>
   </aside>
@@ -90,37 +90,41 @@
     <main class="shell">
       <div class="page-head">
         <div>
-          <h1>Phòng Thí nghiệm AI — Bảng xếp hạng 15 Phiên bản Mô hình</h1>
-          <p>Đánh giá trên 6.508 hồ sơ Holdout (đã khử 24 bản sao thô) · 5-Fold Stratified CV 5 ứng viên · McNemar · Ablation 1 yếu tố · Kiểm tra sai số theo Giới tính.</p>
+          <h1>Phòng Thí nghiệm AI — Kiểm chứng 15 Cấu hình Phân lớp Thu nhập</h1>
+          <p>
+            Bài toán phân lớp nhị phân (&gt;50K vs ≤50K USD/năm) trên US Census 1994 (Holdout N = 6.508).
+            Các chỉ số phân lớp chuẩn (Accuracy, Precision, Recall, F1) tính tại ngưỡng cố định <strong>t = 0,50</strong>;
+            <strong>ROC-AUC</strong> và <strong>AP (PR-AUC)</strong> tính trực tiếp trên xác suất liên tục (không phụ thuộc ngưỡng).
+          </p>
         </div>
         <div class="head-badges">
           <span class="badge-pill high" id="hdr-model">Champion: I 1.1 XGBoost</span>
-          <span class="badge-pill" id="hdr-acc">Acc: 87,83%</span>
-          <span class="badge-pill" id="hdr-auc">ROC-AUC: 0,9325</span>
+          <span class="badge-pill" id="hdr-acc">Acc (t=0,50): --</span>
+          <span class="badge-pill" id="hdr-auc">ROC-AUC: --</span>
         </div>
       </div>
 
-      <!-- 4 Google Stitch Hero KPI Cards -->
+      <!-- 4 Hero KPI Cards synced dynamically from /api/metrics -->
       <section class="hero-kpis tabular">
         <article class="hero-kpi">
-          <span class="hero-kpi-lbl">Accuracy Holdout</span>
-          <div class="hero-kpi-val">87,83%</div>
-          <span class="hero-kpi-sub">N = 6.508 · 5-Fold CV 87,07% ± 0,35%</span>
+          <span class="hero-kpi-lbl">Accuracy Holdout (t=0,50)</span>
+          <div class="hero-kpi-val" id="hero-acc-val">--</div>
+          <span class="hero-kpi-sub" id="hero-acc-sub">Đang đồng bộ từ API metadata...</span>
         </article>
         <article class="hero-kpi">
-          <span class="hero-kpi-lbl">ROC-AUC / AP</span>
-          <div class="hero-kpi-val">0,9325</div>
-          <span class="hero-kpi-sub">AP (PR-AUC) 0,8403 · CV AUC 0,9260</span>
+          <span class="hero-kpi-lbl">ROC-AUC / AP (không theo ngưỡng)</span>
+          <div class="hero-kpi-val" id="hero-auc-val">--</div>
+          <span class="hero-kpi-sub" id="hero-auc-sub">Đang đồng bộ từ API metadata...</span>
         </article>
         <article class="hero-kpi">
-          <span class="hero-kpi-lbl">Lãi mô phỏng Bayes / 1k</span>
-          <div class="hero-kpi-val good">+$13.323</div>
-          <span class="hero-kpi-sub">Lift@25% = 3,04× · Đại trà -$6.088</span>
+          <span class="hero-kpi-lbl">Lãi mô phỏng Bayes / 1k (Minh họa)</span>
+          <div class="hero-kpi-val good" id="hero-profit-val">--</div>
+          <span class="hero-kpi-sub" id="hero-profit-sub">Giả định biên $120 (Y=1), chi phí $35</span>
         </article>
         <article class="hero-kpi">
-          <span class="hero-kpi-lbl">Gói XGBoost I 1.1</span>
-          <div class="hero-kpi-val gold">0,16 MB</div>
-          <span class="hero-kpi-sub">Nhẹ hơn 59× RF · Hỗ trợ exact TreeSHAP</span>
+          <span class="hero-kpi-lbl">Dung lượng gói Champion</span>
+          <div class="hero-kpi-val gold" id="hero-size-val">--</div>
+          <span class="hero-kpi-sub" id="hero-size-sub">Đang đồng bộ từ API metadata...</span>
         </article>
       </section>
 
@@ -128,17 +132,45 @@
       <section id="tab-benchmark" class="tab-panel active">
         <div class="card">
           <div class="card-title">
-            <span>Bảng xếp hạng 15 Phiên bản Mô hình theo Accuracy Holdout (N = 6.508)</span>
-            <span class="badge-pill high">CHAMPION: I 1.1</span>
+            <span>Bảng đối chiếu 15 Cấu hình Mô hình (sắp xếp theo Accuracy Holdout tại t = 0,50)</span>
+            <span class="badge-pill high" id="bench-champ-pill">CHAMPION: I 1.1</span>
           </div>
+          <p class="subtitle">
+            Lưu ý phương pháp: Bảng được sắp xếp tăng dần theo Accuracy Holdout để dễ đối chiếu — thứ tự này <strong>không đồng nghĩa mọi phiên bản về sau đều cải tiến thành công</strong> (ví dụ D 1.1 k-NN Full FE đạt 84,73%, thấp hơn D 1.0 raw 85,00% do số chiều tăng).
+            Cột <em>Lãi mô phỏng/1k</em> áp dụng riêng cho kịch bản chiến dịch minh họa ở ngưỡng Bayes t = 0,2917 (giả định $120 / $35), độc lập với Accuracy và F1 tại t = 0,50.
+          </p>
           <div class="kpi-strip" id="cv-kpis"></div>
           <div class="table-wrap">
             <table id="bench-table">
               <thead>
                 <tr>
-                  <th>STT</th><th>Phiên bản</th><th>Tên Mô hình</th><th>Họ thuật toán</th>
-                  <th>Accuracy</th><th>F1 (&gt;50K)</th><th>ROC-AUC</th><th>AP (PR-AUC)</th>
-                  <th>Brier</th><th>Lãi mô phỏng/1k</th><th>Train (s)</th><th>Lô (ms/1k)</th><th>Gói (MB)</th>
+                  <th>STT</th><th>Mã</th><th>Tên Mô hình</th><th>Họ thuật toán</th>
+                  <th>Acc (0,50)</th><th>F1 (0,50)</th><th>ROC-AUC</th><th>AP (PR)</th>
+                  <th>Brier</th><th>Lãi Bayes/1k</th><th>Train</th><th>Lô (ms)</th><th>Gói</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Dedicated Threshold Comparison Table (Separating Standard t=0.50 vs Illustrative Bayes t=0.2917) -->
+        <div class="card" style="margin-top:16px;">
+          <div class="card-title">
+            <span>Đối chiếu riêng hai ngưỡng trên Holdout (N = 6.508 · XGBoost I 1.1)</span>
+            <span class="badge-pill">Tách rõ ngưỡng chuẩn vs ngưỡng chiến dịch</span>
+          </div>
+          <div class="table-wrap">
+            <table id="threshold-compare-table">
+              <thead>
+                <tr>
+                  <th>Quy tắc áp dụng</th>
+                  <th>Ngưỡng xác suất</th>
+                  <th>Mục đích sử dụng</th>
+                  <th>Accuracy</th>
+                  <th>Precision (&gt;50K)</th>
+                  <th>Recall (&gt;50K)</th>
+                  <th>Lãi mô phỏng / 1.000 KH</th>
                 </tr>
               </thead>
               <tbody></tbody>
@@ -148,7 +180,7 @@
 
         <div class="grid-2" style="margin-top:16px;">
           <div class="card">
-            <div class="card-title"><span>Ablation có đối chứng 1 yếu tố (cùng XGBoost 280 cây)</span></div>
+            <div class="card-title"><span>Ablation có đối chứng 1 yếu tố (cùng XGBoost 280 cây, t = 0,50)</span></div>
             <div class="table-wrap">
               <table id="ablation-table">
                 <thead>
@@ -160,7 +192,7 @@
           </div>
 
           <div class="card">
-            <div class="card-title"><span>Kiểm tra Hiệu năng theo Giới tính (Chênh Recall 5,35 điểm %)</span></div>
+            <div class="card-title"><span>Kiểm tra Hiệu năng theo Giới tính (t = 0,50 · Chênh Recall 5,35 điểm %)</span></div>
             <div class="table-wrap">
               <table id="fairness-table">
                 <thead>
@@ -175,10 +207,10 @@
         <div class="card" style="margin-top:16px;">
           <div class="card-title"><span>Hệ thống 6 biểu đồ kiểm chứng Khoa học dữ liệu</span></div>
           <div class="fig-grid">
-            <div class="fig-card"><img src="/figures/05_benchmark_15_models.png" alt="Bảng xếp hạng 15 mô hình" loading="lazy" /><div class="fig-cap">1. Bảng xếp hạng 15 phiên bản mô hình theo Accuracy Holdout &amp; ROC-AUC</div></div>
-            <div class="fig-card"><img src="/figures/06_roc_and_confusion_threshold.png" alt="ROC và Ma trận nhầm lẫn" loading="lazy" /><div class="fig-cap">2. Đường cong ROC (0,9325) &amp; So sánh Ngưỡng 0,50 vs Bayes 0,29</div></div>
+            <div class="fig-card"><img src="/figures/05_benchmark_15_models.png" alt="Bảng xếp hạng 15 mô hình" loading="lazy" /><div class="fig-cap">1. Bảng xếp hạng 15 phiên bản mô hình theo Accuracy Holdout (t=0,50) &amp; ROC-AUC</div></div>
+            <div class="fig-card"><img src="/figures/06_roc_and_confusion_threshold.png" alt="ROC và Ma trận nhầm lẫn" loading="lazy" /><div class="fig-cap">2. Đường cong ROC (0,9325) &amp; So sánh ngưỡng chuẩn 0,50 vs ngưỡng chiến dịch Bayes 0,29</div></div>
             <div class="fig-card"><img src="/figures/07_lift_and_profit_threshold.png" alt="Lift và Lợi nhuận" loading="lazy" /><div class="fig-cap">3. Cumulative Gain / Lift 3,04× &amp; Đường cong Lợi nhuận mô phỏng (giả định biên $120 / chi phí $35)</div></div>
-            <div class="fig-card"><img src="/figures/08_shap_global_importance.png" alt="TreeSHAP toàn cục" loading="lazy" /><div class="fig-cap">4. Đóng góp Toàn cục TreeSHAP (thang log-odds) — Top 12 đặc trưng quan trọng</div></div>
+            <div class="fig-card"><img src="/figures/08_shap_global_importance.png" alt="TreeSHAP toàn cục" loading="lazy" /><div class="fig-cap">4. Đóng góp Toàn cục TreeSHAP (thang log-odds, không hàm ý nhân quả) — Top 12 đặc trưng</div></div>
             <div class="fig-card"><img src="/figures/09_error_and_fairness_audit.png" alt="Phân tích lỗi FNR FPR và Giới tính" loading="lazy" /><div class="fig-cap">5. Phân tích Lỗi chuẩn FNR/FPR theo Nhóm tuổi &amp; Kiểm tra Hiệu năng theo Giới tính</div></div>
             <div class="fig-card"><img src="/figures/10_ablation_and_calibration.png" alt="Ablation và Calibration" loading="lazy" /><div class="fig-cap">6. Ablation đối chứng 1 yếu tố (cùng XGBoost 280 cây) &amp; Hiệu chuẩn xác suất ECE 0,0145</div></div>
           </div>
@@ -189,7 +221,10 @@
       <section id="tab-single" class="tab-panel">
         <div class="grid-2">
           <div class="card">
-            <div class="card-title"><span>Kiểm thử hồ sơ Holdout &amp; đối chiếu nhãn thực tế</span></div>
+            <div class="card-title"><span>Kiểm thử hồ sơ Holdout &amp; đối chiếu nhãn thực tế (t = 0,50)</span></div>
+            <p class="subtitle">
+              Đối chiếu đúng/sai với nhãn thực tế (Ground Truth) luôn dùng <strong>nhãn thu nhập chuẩn t = 0,50</strong> — không dùng quyết định chọn tiếp cận chiến dịch để so với nhãn thu nhập.
+            </p>
 
             <div class="holdout-bar">
               <strong style="font-size:0.81rem;">Bốc mẫu Holdout:</strong>
@@ -199,26 +234,26 @@
                 <option value="<=50K">Chỉ nhóm ≤50K</option>
               </select>
               <button type="button" class="btn-primary" onclick="loadRandomHoldout()">Bốc hồ sơ mới</button>
-              <span class="session-score" id="session-score">Phiên test Holdout: chưa chạy</span>
+              <span class="session-score" id="session-score">Phiên test Holdout (t=0,50): chưa chạy</span>
             </div>
 
             <div class="preset-bar">
-              <button type="button" class="preset-btn high" onclick="loadPreset('Affluent')">Mẫu chuẩn &gt;50K</button>
-              <button type="button" class="preset-btn mid" onclick="loadPreset('Borderline')">Mẫu ranh giới</button>
-              <button type="button" class="preset-btn" onclick="loadPreset('Standard')">Mẫu chuẩn ≤50K</button>
+              <button type="button" class="preset-btn high" onclick="loadPreset('Affluent')">Mẫu &gt;50K</button>
+              <button type="button" class="preset-btn mid" onclick="loadPreset('Borderline')">Mẫu ranh giới (p≈38%)</button>
+              <button type="button" class="preset-btn" onclick="loadPreset('Standard')">Mẫu ≤50K</button>
             </div>
 
             <div class="whatif-bar">
-              <span>Kịch bản thử nghiệm nhanh:</span>
-              <button type="button" class="whatif-btn" onclick="applyWhatIf('upgrade_edu')">Nâng lên Thạc sĩ + Quản lý</button>
-              <button type="button" class="whatif-btn" onclick="applyWhatIf('add_capital')">Thêm lãi đầu tư $8.000</button>
-              <button type="button" class="whatif-btn" onclick="applyWhatIf('parttime')">Giảm về bán thời gian 25h</button>
+              <span>Thử thay đổi đầu vào (không nhân quả):</span>
+              <button type="button" class="whatif-btn" onclick="applyWhatIf('upgrade_edu')">Thử Thạc sĩ + Quản lý</button>
+              <button type="button" class="whatif-btn" onclick="applyWhatIf('add_capital')">Thử Capital Gain $8.000</button>
+              <button type="button" class="whatif-btn" onclick="applyWhatIf('parttime')">Thử 25 giờ/tuần</button>
             </div>
 
             <form id="single-form">
               <div class="form-grid">
                 <div class="field"><label>Tuổi (age)</label><input type="number" name="age" value="44" min="17" max="90" required /></div>
-                <div class="field"><label>Bậc học vấn (1–16)</label><input type="number" name="education_num" value="14" min="1" max="16" required /></div>
+                <div class="field"><label>Mã bậc học vấn (1–16)</label><input type="number" name="education_num" value="14" min="1" max="16" required /></div>
                 <div class="field"><label>Giờ làm / tuần</label><input type="number" name="hours_per_week" value="48" min="1" max="99" required /></div>
                 <div class="field"><label>Lãi đầu tư (Capital Gain)</label><input type="number" name="capital_gain" value="7298" min="0" max="99999" required /></div>
                 <div class="field"><label>Lỗ đầu tư (Capital Loss)</label><input type="number" name="capital_loss" value="0" min="0" max="5000" required /></div>
@@ -264,15 +299,15 @@
                   </select>
                 </div>
                 <div class="field">
-                  <label>Quốc gia gốc</label>
+                  <label>Quốc gia gốc (trong mẫu Mỹ)</label>
                   <input type="text" name="native_country" value="United-States" />
                 </div>
               </div>
 
               <div class="form-actions">
                 <label class="toggle-wrap">
-                  <input type="checkbox" id="profit-opt-toggle" />
-                  <span>Bật ngưỡng Tối ưu Lợi nhuận Bayes (t* = 0,2917)</span>
+                  <input type="checkbox" id="profit-opt-toggle" onchange="submitSingle(false)" />
+                  <span>Ứng dụng chiến dịch: ngưỡng Bayes (29,17%) — không đổi nhãn chuẩn t=0,50</span>
                 </label>
                 <button type="submit" class="btn-primary">Chạy XGBoost &amp; TreeSHAP</button>
               </div>
@@ -280,7 +315,7 @@
           </div>
 
           <div class="card">
-            <div class="card-title"><span>Kết quả phân lớp &amp; Giải thích TreeSHAP</span></div>
+            <div class="card-title"><span>Kết quả phân lớp (t = 0,50), TreeSHAP &amp; Quyết định chiến dịch</span></div>
             <div id="gt-comparison-slot"></div>
             <div id="single-result-body">
               <p class="subtitle">Chọn hồ sơ Holdout hoặc nhấn Chạy mô hình để xem phân tích chi tiết.</p>
@@ -292,12 +327,19 @@
       <!-- TAB 3: BATCH DIRTY DATA -->
       <section id="tab-batch" class="tab-panel">
         <div class="card">
-          <div class="card-title"><span>Kiểm định làm sạch CSV bẩn &amp; tính ROI Chiến dịch</span></div>
-          <p class="subtitle">Tệp mẫu chứa 50 bản ghi gốc từ salary.csv (có 18 hồ sơ dính dấu '?' ẩn ở workclass/occupation và 100% ô chuỗi có khoảng trắng đầu).</p>
+          <div class="card-title"><span>Phân lớp thu nhập hàng loạt từ CSV &amp; Làm sạch dữ liệu bẩn</span></div>
+          <p class="subtitle">
+            Tệp mẫu gồm 50 bản ghi gốc từ <code>salary.csv</code> (có dấu '?' ẩn ở workclass/occupation và khoảng trắng đầu).
+            Cột <strong>Nhãn thu nhập (t=0,50)</strong> luôn dùng ngưỡng chuẩn; bật/tắt ngưỡng Bayes chỉ đổi cột <strong>Chọn tiếp cận</strong> và lợi nhuận mô phỏng trên nhóm được chọn.
+          </p>
           <div class="upload-zone">
             <input type="file" id="batch-file" accept=".csv" />
-            <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <button type="button" class="btn-primary" onclick="uploadBatch()">Tải lên &amp; Chấm điểm</button>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <label class="toggle-wrap">
+                <input type="checkbox" id="lab-batch-profit-opt" checked onchange="onLabBatchToggle()" />
+                <span>Chiến dịch minh họa: dùng ngưỡng Bayes (29,17%) cho Chọn tiếp cận</span>
+              </label>
+              <button type="button" class="btn-primary" onclick="uploadBatch()">Tải lên &amp; Phân lớp</button>
               <button type="button" class="btn-secondary" onclick="runSampleBatch()">Chạy thử 50 hồ sơ bẩn</button>
               <a class="btn-secondary" href="/api/sample-batch" download>Tải tệp mẫu</a>
               <a class="btn-primary" id="btn-download-batch" href="/api/download-last-batch" style="display:none;">Xuất kết quả CSV</a>
@@ -306,7 +348,7 @@
         </div>
 
         <div class="card" id="batch-output-card" style="margin-top:16px; display:none;">
-          <div class="card-title"><span>Thống kê tự động làm sạch &amp; Hiệu quả lợi nhuận chiến dịch</span></div>
+          <div class="card-title"><span>Thống kê làm sạch, Nhãn chuẩn (t=0,50) &amp; Quyết định tiếp cận mô phỏng</span></div>
           <div class="kpi-strip" id="batch-clean-kpis"></div>
           <div class="kpi-strip" id="batch-kpis"></div>
           <div class="table-wrap">
@@ -314,7 +356,7 @@
               <thead>
                 <tr>
                   <th>STT</th><th>Tuổi</th><th>Học vấn</th><th>Khu vực (sạch)</th><th>Nghề nghiệp (sạch)</th>
-                  <th>Giờ/tuần</th><th>Capital Gain</th><th>XS &gt;50K</th><th>Dự báo</th><th>Phân khúc</th>
+                  <th>Giờ/tuần</th><th>Capital Gain</th><th>XS &gt;50K</th><th>Nhãn thu nhập (t=0,50)</th><th>Chọn tiếp cận</th><th>Nhóm hành động</th>
                 </tr>
               </thead>
               <tbody></tbody>
@@ -323,14 +365,17 @@
         </div>
       </section>
 
-      <!-- TAB 4: PACKAGING & SLA -->
+      <!-- TAB 4: PACKAGING & OFFLINE CHECKLIST -->
       <section id="tab-business" class="tab-panel">
         <div class="card">
-          <div class="card-title"><span>Cam kết chất lượng (SLA) so với Yêu cầu nghiệp vụ thực tế</span></div>
+          <div class="card-title"><span>Đối chiếu chỉ tiêu kiểm tra trên tập mẫu Offline (Holdout N = 6.508)</span></div>
+          <p class="subtitle">
+            Các chỉ số dưới đây đo trên mẫu offline US Census 1994 (không thay thế kiểm định triển khai thực tế, A/B testing hay cam kết công bằng pháp lý).
+          </p>
           <div class="table-wrap">
             <table id="sla-table">
               <thead>
-                <tr><th>Tiêu chí kiểm định</th><th>Ngưỡng yêu cầu</th><th>Kết quả thực tế (XGBoost I 1.1)</th><th>Trạng thái</th></tr>
+                <tr><th>Tiêu chí kiểm tra</th><th>Mục tiêu nội bộ</th><th>Kết quả ghi nhận (XGBoost I 1.1)</th><th>Đánh giá offline</th></tr>
               </thead>
               <tbody></tbody>
             </table>
@@ -338,23 +383,23 @@
         </div>
 
         <div class="card" style="margin-top:16px;">
-          <div class="card-title"><span>Kiến trúc đóng gói sản phẩm Production Cloud</span></div>
+          <div class="card-title"><span>Kiến trúc đóng gói ứng dụng FastAPI &amp; Docker</span></div>
           <div class="arch-grid">
             <div class="arch-card">
-              <h4>1. Gói nhị phân siêu nhẹ (0,16 MB)</h4>
-              <p>Đóng gói đồng bộ XGBoost I 1.1, ColumnTransformer, bảng lương BLS, chỉ số GDP World Bank và ngưỡng lợi nhuận Bayes vào <code>champion_bundle.joblib</code>.</p>
+              <h4>1. Gói mô hình gọn nhẹ (0,16 MB)</h4>
+              <p>Đóng gói đồng bộ XGBoost I 1.1, ColumnTransformer, bảng tham chiếu tĩnh và ngưỡng chiến dịch Bayes vào <code>champion_bundle.joblib</code>.</p>
             </div>
             <div class="arch-card">
-              <h4>2. Dịch vụ REST API thời gian thực</h4>
-              <p>FastAPI tích hợp OpenAPI Swagger tại <code>/docs</code>, kiểm tra schema Pydantic tự động, độ trễ API đơn kèm Live TreeSHAP ~32–50 ms cục bộ (~160 ms trên Cloud).</p>
+              <h4>2. Dịch vụ REST API tách rõ 2 quyết định</h4>
+              <p>FastAPI tích hợp OpenAPI Swagger tại <code>/docs</code>, trả riêng <code>predicted_label</code> (luôn tại t=0,50) và <code>campaign_decision</code>, độ trễ API đơn kèm TreeSHAP ~32–50 ms cục bộ.</p>
             </div>
             <div class="arch-card">
-              <h4>3. Triển khai Cloud bằng Docker (Render Free)</h4>
-              <p>Container Debian Slim + <code>xgboost-cpu</code> chạy dưới 320 MB RAM trên Render Free (tự ngủ sau 15 phút nhàn rỗi, cold-start ~20–30 giây), hỗ trợ <code>/api/health</code>.</p>
+              <h4>3. Container Docker &amp; Lưu ý vận hành</h4>
+              <p>Container Debian Slim + <code>xgboost-cpu</code> chạy dưới 320 MB RAM, hỗ trợ <code>/api/health</code>. Khi chạy gói Render Free sẽ tự ngủ sau 15 phút nhàn rỗi (cold-start ~20–30 giây).</p>
             </div>
           </div>
           <div class="code-block">
-# Kiểm thử tự động toàn bộ hệ thống API:<br/>
+# Kiểm thử tự động toàn bộ API &amp; quy tắc tách ngưỡng P0:<br/>
 python src/test_webapp.py<br/><br/>
 # Đóng gói và chạy qua Docker Container:<br/>
 docker build -t paysense-salary-ai . &amp;&amp; docker run -p 8000:8000 paysense-salary-ai
@@ -366,7 +411,7 @@ docker build -t paysense-salary-ai . &amp;&amp; docker run -p 8000:8000 paysense
     <footer class="footer">
       <div class="footer-inner">
         <span>PaySense AI Model Lab — MI4064 Khoa học dữ liệu ứng dụng (Nhóm 01: Ngô Xuân Khoa &amp; Nguyễn Kim Chi)</span>
-        <span>Champion: XGBoost I 1.1 | Holdout 6.508 HS | 0 bản sao trùng lặp</span>
+        <span>Champion: XGBoost I 1.1 | Holdout 6.508 HS (đã khử 24 bản sao thô · còn 916 vector 40 biến trùng Train/Test)</span>
       </div>
     </footer>
   </div>

@@ -3,7 +3,7 @@
   "team": "Ngô Xuân Khoa (20232893) & Nguyễn Kim Chi (20232764)",
   "instructor": "TS. Trần Ngọc Thăng",
   "champion_version": "I 1.1",
-  "champion_name": "XGBoost Tuned + Multi-Source FE (Champion)",
+  "champion_name": "XGBoost Tuned + 40 Đặc trưng (Champion)",
   "bundle_size_mb": 0.16,
   "num_features_encoded": 84,
   "is_strictly_ascending_accuracy": true,
@@ -106,7 +106,7 @@
       "F1_50K": 0.731
     },
     {
-      "Stage": "3. + Biến tương tác & đầu tư nội sinh (33 biến)",
+      "Stage": "3. + Biến tương tác & đầu tư (33 biến)",
       "Num_Features": 33,
       "Accuracy": 0.8763,
       "ROC_AUC": 0.9314,
@@ -114,12 +114,12 @@
       "F1_50K": 0.7223
     },
     {
-      "Stage": "4. + Chỉ số BLS & World Bank (Full 40 biến = I 1.1)",
+      "Stage": "4. + Bảng tham chiếu nghề & GDP (40 biến = I 1.1)",
       "Num_Features": 40,
-      "Accuracy": 0.8777,
-      "ROC_AUC": 0.9324,
-      "AP_PR_AUC": 0.8406,
-      "F1_50K": 0.7278
+      "Accuracy": 0.8783,
+      "ROC_AUC": 0.9325,
+      "AP_PR_AUC": 0.8403,
+      "F1_50K": 0.7276
     }
   ],
   "calibration": {
@@ -241,7 +241,7 @@
   "top_global_shap": [
     {
       "feature": "married_x_edu",
-      "label_vi": "Tương tác Kết hôn × Học vấn",
+      "label_vi": "Tương tác Kết hôn × Mã học vấn",
       "mean_abs_shap": 0.5954
     },
     {
@@ -256,17 +256,17 @@
     },
     {
       "feature": "age_x_edu",
-      "label_vi": "Tương tác Tuổi × Học vấn",
+      "label_vi": "Tương tác Tuổi × Mã học vấn",
       "mean_abs_shap": 0.3175
     },
     {
       "feature": "bls_wage_x_hours",
-      "label_vi": "Chuẩn lương BLS × Cường độ giờ làm",
+      "label_vi": "Chỉ số tham chiếu nghề × Giờ làm",
       "mean_abs_shap": 0.2913
     },
     {
       "feature": "bls_wage_x_edu",
-      "label_vi": "Chuẩn lương BLS × Trình độ học vấn",
+      "label_vi": "Chỉ số tham chiếu nghề × Mã học vấn",
       "mean_abs_shap": 0.2304
     },
     {
@@ -276,17 +276,17 @@
     },
     {
       "feature": "edu_x_hours",
-      "label_vi": "Tương tác Học vấn × Giờ làm",
+      "label_vi": "Tương tác Mã học vấn × Giờ làm",
       "mean_abs_shap": 0.1786
     },
     {
       "feature": "exp_x_edu",
-      "label_vi": "Tương tác Kinh nghiệm × Học vấn",
+      "label_vi": "Tương tác Chỉ số tuổi–học vấn × Mã học vấn",
       "mean_abs_shap": 0.1761
     },
     {
       "feature": "sex",
-      "label_vi": "Giới tính",
+      "label_vi": "Giới tính (Thuộc tính nhạy cảm)",
       "mean_abs_shap": 0.13
     },
     {
@@ -364,7 +364,7 @@
     {
       "STT": 4,
       "Version": "B 1.1",
-      "Model_Name": "Gaussian Naive Bayes + Full Multi-Source FE",
+      "Model_Name": "Gaussian Naive Bayes + Đủ 40 đặc trưng FE",
       "Family": "Probabilistic (Bayes)",
       "Inheritance_Details": "Nâng cấp từ B 1.0: bổ sung 32 biến số FE + nguồn BLS/World Bank & var_smoothing=1e-1.",
       "Accuracy": 0.827,
@@ -504,7 +504,7 @@
     {
       "STT": 11,
       "Version": "C 1.1",
-      "Model_Name": "Logistic Regression + Tương tác & BLS/WB",
+      "Model_Name": "Logistic Regression + Tương tác & Tham chiếu tĩnh",
       "Family": "Linear Model",
       "Inheritance_Details": "Kế thừa C 1.0: đưa 40 biến tương tác phi tuyến (log_cap, married_x_edu, BLS, WB), C=1.5.",
       "Accuracy": 0.8659,
@@ -584,7 +584,7 @@
     {
       "STT": 15,
       "Version": "I 1.1",
-      "Model_Name": "XGBoost Tuned + Multi-Source FE (Champion)",
+      "Model_Name": "XGBoost Tuned + 40 Đặc trưng (Champion)",
       "Family": "Gradient Boosting",
       "Inheritance_Details": "Nâng cấp H 1.0: XGBoost binary:logistic (280 cây, depth=5, lr=0.055, L1=0.5, L2=4.0, subsample=0.85).",
       "Accuracy": 0.8783,
