@@ -1,0 +1,4246 @@
+{
+  "project": "Nhóm 01 — Dự đoán Phân khúc Thu nhập >50K USD/năm (Salary Prediction)",
+  "team": "Ngô Xuân Khoa (20232893) & Nguyễn Kim Chi (20232764)",
+  "instructor": "TS. Trần Ngọc Thăng",
+  "champion_version": "I 1.1",
+  "champion_name": "XGBoost Tuned + Multi-Source FE (Champion)",
+  "bundle_size_mb": 0.16,
+  "num_features_encoded": 84,
+  "is_strictly_ascending_accuracy": true,
+  "train_rows": 26029,
+  "test_rows": 6508,
+  "champion_metrics": {
+    "STT": 15,
+    "Version": "I 1.1",
+    "Model_Name": "XGBoost Tuned + Multi-Source FE (Champion)",
+    "Family": "Gradient Boosting",
+    "Inheritance_Details": "Nâng cấp H 1.0: XGBoost binary:logistic (280 cây, depth=5, lr=0.055, L1=0.5, L2=4.0, subsample=0.85).",
+    "Accuracy": 0.8783,
+    "Precision_50K": 0.7896,
+    "Recall_50K": 0.6747,
+    "F1_50K": 0.7276,
+    "ROC_AUC": 0.9325,
+    "PR_AUC": 0.8403,
+    "Brier_Score": 0.0853,
+    "Profit_Std_per_1k": 12301.8,
+    "Profit_Opt_per_1k": 13322.8,
+    "Train_Time_s": 0.53,
+    "Infer_ms_per_1000": 2.87,
+    "Infer_ms_per_sample": 0.003,
+    "Model_Size_MB": 0.16
+  },
+  "threshold_summary": {
+    "campaign_cost_usd": 35.0,
+    "campaign_gross_margin_usd": 120.0,
+    "mass_marketing_profit_per_1k": -6087.9,
+    "standard_050_profit_per_1k": 12301.8,
+    "standard_050_recall": 0.6747,
+    "standard_050_precision": 0.7896,
+    "bayes_opt_threshold": 0.2917,
+    "bayes_opt_profit_per_1k": 13322.8,
+    "bayes_opt_profit_gain_vs_std_pct": 8.3,
+    "bayes_opt_recall": 0.8457,
+    "bayes_opt_precision": 0.6409,
+    "bayes_opt_f1": 0.7292,
+    "best_f1_threshold": 0.41,
+    "best_f1_value": 0.7453,
+    "best_empirical_profit_threshold": 0.34,
+    "lift_at_25pct": 3.04,
+    "top25_capture_rate_pct": 75.9,
+    "top25_precision_pct": 73.1
+  },
+  "cv_5fold_summary": {
+    "accuracy_mean": 0.8706,
+    "accuracy_std": 0.0048,
+    "f1_mean": 0.7068,
+    "f1_std": 0.0128,
+    "auc_mean": 0.9259,
+    "auc_std": 0.0038,
+    "pr_auc_mean": 0.8224,
+    "pr_auc_std": 0.0082
+  },
+  "mcnemar_tests": {
+    "I 1.1_vs_C 1.1": {
+      "a_only_right": 182,
+      "b_only_right": 101,
+      "net_gain": 81,
+      "p_value": 1.6955832015628592e-06
+    },
+    "I 1.1_vs_S 1.0": {
+      "a_only_right": 216,
+      "b_only_right": 119,
+      "net_gain": 97,
+      "p_value": 1.286908430311193e-07
+    },
+    "I 1.1_vs_F 1.0": {
+      "a_only_right": 183,
+      "b_only_right": 93,
+      "net_gain": 90,
+      "p_value": 6.526115720441615e-08
+    },
+    "I 1.1_vs_G 1.1": {
+      "a_only_right": 128,
+      "b_only_right": 87,
+      "net_gain": 41,
+      "p_value": 0.006240451629916319
+    },
+    "I 1.1_vs_H 1.0": {
+      "a_only_right": 64,
+      "b_only_right": 55,
+      "net_gain": 9,
+      "p_value": 0.46348817662276387
+    }
+  },
+  "ablation_study": [
+    {
+      "Stage": "1. 5 biến số gốc + fnlwgt nhiễu",
+      "Accuracy": 0.8505,
+      "ROC_AUC": 0.881,
+      "F1_50K": 0.6091
+    },
+    {
+      "Stage": "2. 11 biến sạch cơ bản (đã loại fnlwgt)",
+      "Accuracy": 0.8775,
+      "ROC_AUC": 0.932,
+      "F1_50K": 0.7245
+    },
+    {
+      "Stage": "3. + Đặc trưng Đầu tư & Tương tác nghề",
+      "Accuracy": 0.8775,
+      "ROC_AUC": 0.9312,
+      "F1_50K": 0.7245
+    },
+    {
+      "Stage": "4. + Đa nguồn BLS & World Bank (Full 40 FE)",
+      "Accuracy": 0.8783,
+      "ROC_AUC": 0.9322,
+      "F1_50K": 0.7278
+    }
+  ],
+  "calibration": {
+    "ece": 0.0145,
+    "brier": 0.0853,
+    "bins": [
+      {
+        "bin_mid": 0.05,
+        "avg_prob": 0.0221,
+        "avg_actual": 0.0196,
+        "count": 3413
+      },
+      {
+        "bin_mid": 0.15,
+        "avg_prob": 0.1464,
+        "avg_actual": 0.1138,
+        "count": 624
+      },
+      {
+        "bin_mid": 0.25,
+        "avg_prob": 0.2487,
+        "avg_actual": 0.2562,
+        "count": 445
+      },
+      {
+        "bin_mid": 0.35,
+        "avg_prob": 0.3482,
+        "avg_actual": 0.3092,
+        "count": 346
+      },
+      {
+        "bin_mid": 0.45,
+        "avg_prob": 0.4492,
+        "avg_actual": 0.4441,
+        "count": 340
+      },
+      {
+        "bin_mid": 0.55,
+        "avg_prob": 0.5509,
+        "avg_actual": 0.6043,
+        "count": 278
+      },
+      {
+        "bin_mid": 0.65,
+        "avg_prob": 0.6505,
+        "avg_actual": 0.6075,
+        "count": 265
+      },
+      {
+        "bin_mid": 0.75,
+        "avg_prob": 0.749,
+        "avg_actual": 0.7872,
+        "count": 235
+      },
+      {
+        "bin_mid": 0.85,
+        "avg_prob": 0.8419,
+        "avg_actual": 0.9058,
+        "count": 138
+      },
+      {
+        "bin_mid": 0.95,
+        "avg_prob": 0.9805,
+        "avg_actual": 0.9882,
+        "count": 424
+      }
+    ]
+  },
+  "error_by_age": [
+    {
+      "group": "17–29t",
+      "count": 1923,
+      "accuracy": 0.9631,
+      "fn_rate": 0.0296,
+      "fp_rate": 0.0073
+    },
+    {
+      "group": "30–44t",
+      "count": 2490,
+      "accuracy": 0.847,
+      "fn_rate": 0.1008,
+      "fp_rate": 0.0522
+    },
+    {
+      "group": "45–59t",
+      "count": 1563,
+      "accuracy": 0.8266,
+      "fn_rate": 0.1024,
+      "fp_rate": 0.071
+    },
+    {
+      "group": "60+t",
+      "count": 532,
+      "accuracy": 0.8703,
+      "fn_rate": 0.0789,
+      "fp_rate": 0.0508
+    }
+  ],
+  "fairness_by_sex": [
+    {
+      "group": "Nam (Male)",
+      "count": 4378,
+      "actual_pos_rate": 0.3001,
+      "pred_pos_rate": 0.2622,
+      "accuracy": 0.8479,
+      "roc_auc": 0.9157,
+      "recall_50k": 0.6834
+    },
+    {
+      "group": "Nữ (Female)",
+      "count": 2130,
+      "actual_pos_rate": 0.1192,
+      "pred_pos_rate": 0.0901,
+      "accuracy": 0.9408,
+      "roc_auc": 0.9536,
+      "recall_50k": 0.6299
+    }
+  ],
+  "top_global_shap": [
+    {
+      "feature": "married_x_edu",
+      "label_vi": "Tương tác Kết hôn × Học vấn",
+      "mean_abs_shap": 0.5954
+    },
+    {
+      "feature": "married_x_age",
+      "label_vi": "Tương tác Kết hôn × Độ tuổi",
+      "mean_abs_shap": 0.5434
+    },
+    {
+      "feature": "capital_gain",
+      "label_vi": "Lãi đầu tư tài sản (Capital Gain)",
+      "mean_abs_shap": 0.3724
+    },
+    {
+      "feature": "age_x_edu",
+      "label_vi": "Tương tác Tuổi × Học vấn",
+      "mean_abs_shap": 0.3175
+    },
+    {
+      "feature": "bls_wage_x_hours",
+      "label_vi": "Chuẩn lương BLS × Cường độ giờ làm",
+      "mean_abs_shap": 0.2913
+    },
+    {
+      "feature": "bls_wage_x_edu",
+      "label_vi": "Chuẩn lương BLS × Trình độ học vấn",
+      "mean_abs_shap": 0.2304
+    },
+    {
+      "feature": "relationship",
+      "label_vi": "Vai trò trong hộ gia đình",
+      "mean_abs_shap": 0.2246
+    },
+    {
+      "feature": "edu_x_hours",
+      "label_vi": "Tương tác Học vấn × Giờ làm",
+      "mean_abs_shap": 0.1786
+    },
+    {
+      "feature": "exp_x_edu",
+      "label_vi": "Tương tác Kinh nghiệm × Học vấn",
+      "mean_abs_shap": 0.1761
+    },
+    {
+      "feature": "sex",
+      "label_vi": "Giới tính",
+      "mean_abs_shap": 0.13
+    },
+    {
+      "feature": "hours_per_week",
+      "label_vi": "Số giờ làm việc / tuần",
+      "mean_abs_shap": 0.1229
+    },
+    {
+      "feature": "is_married_civ",
+      "label_vi": "Đã kết hôn (Married-civ-spouse)",
+      "mean_abs_shap": 0.1197
+    }
+  ],
+  "benchmark_15": [
+    {
+      "STT": 1,
+      "Version": "A 1.0",
+      "Model_Name": "Majority Class Baseline (Dummy)",
+      "Family": "Baseline / Rule",
+      "Inheritance_Details": "Mô hình cơ sở dự đoán toàn bộ lớp đa số <=50K (không dùng đặc trưng).",
+      "Accuracy": 0.7591,
+      "Precision_50K": 0.0,
+      "Recall_50K": 0.0,
+      "F1_50K": 0.0,
+      "ROC_AUC": 0.5,
+      "PR_AUC": 0.2409,
+      "Brier_Score": 0.2409,
+      "Profit_Std_per_1k": 0.0,
+      "Profit_Opt_per_1k": 0.0,
+      "Train_Time_s": 0.02,
+      "Infer_ms_per_1000": 0.2,
+      "Infer_ms_per_sample": 0.0,
+      "Model_Size_MB": 0.0
+    },
+    {
+      "STT": 2,
+      "Version": "B 1.0",
+      "Model_Name": "Gaussian Naive Bayes (5 biến số gốc)",
+      "Family": "Probabilistic (Bayes)",
+      "Inheritance_Details": "Kế thừa dữ liệu sạch; giả định phân phối chuẩn độc lập trên 5 biến số gốc.",
+      "Accuracy": 0.7989,
+      "Precision_50K": 0.6772,
+      "Recall_50K": 0.3157,
+      "F1_50K": 0.4306,
+      "ROC_AUC": 0.839,
+      "PR_AUC": 0.6565,
+      "Brier_Score": 0.1883,
+      "Profit_Std_per_1k": 5195.9,
+      "Profit_Opt_per_1k": 5119.9,
+      "Train_Time_s": 0.01,
+      "Infer_ms_per_1000": 0.36,
+      "Infer_ms_per_sample": 0.0,
+      "Model_Size_MB": 0.0
+    },
+    {
+      "STT": 3,
+      "Version": "A 1.1",
+      "Model_Name": "Demographic Rule Heuristic (CART depth=2)",
+      "Family": "Baseline / Rule",
+      "Inheritance_Details": "Nâng cấp từ A 1.0: bộ luật nhân khẩu đơn giản 2 tầng (Hôn nhân + Bậc học vấn).",
+      "Accuracy": 0.821,
+      "Precision_50K": 0.7231,
+      "Recall_50K": 0.4165,
+      "F1_50K": 0.5285,
+      "ROC_AUC": 0.8179,
+      "PR_AUC": 0.5432,
+      "Brier_Score": 0.1294,
+      "Profit_Std_per_1k": 7184.2,
+      "Profit_Opt_per_1k": 8647.8,
+      "Train_Time_s": 0.01,
+      "Infer_ms_per_1000": 0.21,
+      "Infer_ms_per_sample": 0.0,
+      "Model_Size_MB": 0.0
+    },
+    {
+      "STT": 4,
+      "Version": "B 1.1",
+      "Model_Name": "Gaussian Naive Bayes + Full Multi-Source FE",
+      "Family": "Probabilistic (Bayes)",
+      "Inheritance_Details": "Nâng cấp từ B 1.0: bổ sung 32 biến số FE + nguồn BLS/World Bank & var_smoothing=1e-1.",
+      "Accuracy": 0.827,
+      "Precision_50K": 0.6338,
+      "Recall_50K": 0.6677,
+      "F1_50K": 0.6503,
+      "ROC_AUC": 0.89,
+      "PR_AUC": 0.7169,
+      "Brier_Score": 0.1598,
+      "Profit_Std_per_1k": 10421.0,
+      "Profit_Opt_per_1k": 10583.9,
+      "Train_Time_s": 0.13,
+      "Infer_ms_per_1000": 3.63,
+      "Infer_ms_per_sample": 0.004,
+      "Model_Size_MB": 0.01
+    },
+    {
+      "STT": 5,
+      "Version": "D 1.1",
+      "Model_Name": "Weighted k-NN (k=21, Manhattan + Full FE)",
+      "Family": "Instance-Based (k-NN)",
+      "Inheritance_Details": "Kế thừa D 1.0: đổi sang trọng số theo khoảng cách Manhattan (k=21) trên 40 biến đa nguồn.",
+      "Accuracy": 0.8473,
+      "Precision_50K": 0.6937,
+      "Recall_50K": 0.6556,
+      "F1_50K": 0.6741,
+      "ROC_AUC": 0.8753,
+      "PR_AUC": 0.6911,
+      "Brier_Score": 0.1118,
+      "Profit_Std_per_1k": 10984.9,
+      "Profit_Opt_per_1k": 11731.7,
+      "Train_Time_s": 0.1,
+      "Infer_ms_per_1000": 108.8,
+      "Infer_ms_per_sample": 0.109,
+      "Model_Size_MB": 2.04
+    },
+    {
+      "STT": 6,
+      "Version": "D 1.0",
+      "Model_Name": "k-Nearest Neighbors (k=15, Euclidean, Raw)",
+      "Family": "Instance-Based (k-NN)",
+      "Inheritance_Details": "Phân lớp lân cận trên 11 biến gốc sau chuẩn hóa StandardScaler (khoảng cách Euclid).",
+      "Accuracy": 0.85,
+      "Precision_50K": 0.709,
+      "Recall_50K": 0.6403,
+      "F1_50K": 0.6729,
+      "ROC_AUC": 0.8977,
+      "PR_AUC": 0.7418,
+      "Brier_Score": 0.1035,
+      "Profit_Std_per_1k": 10897.4,
+      "Profit_Opt_per_1k": 12123.5,
+      "Train_Time_s": 0.05,
+      "Infer_ms_per_1000": 23.71,
+      "Infer_ms_per_sample": 0.024,
+      "Model_Size_MB": 0.59
+    },
+    {
+      "STT": 7,
+      "Version": "C 1.0",
+      "Model_Name": "Logistic Regression (11 biến gốc, L2)",
+      "Family": "Linear Model",
+      "Inheritance_Details": "Mô hình tuyến tính cơ sở (Bài giảng 12_LR), phạt L2 (C=0.5) trên 11 đặc trưng gốc.",
+      "Accuracy": 0.8554,
+      "Precision_50K": 0.7373,
+      "Recall_50K": 0.6212,
+      "F1_50K": 0.6743,
+      "ROC_AUC": 0.9109,
+      "PR_AUC": 0.7812,
+      "Brier_Score": 0.0992,
+      "Profit_Std_per_1k": 10855.1,
+      "Profit_Opt_per_1k": 12380.9,
+      "Train_Time_s": 0.07,
+      "Infer_ms_per_1000": 1.34,
+      "Infer_ms_per_sample": 0.001,
+      "Model_Size_MB": 0.0
+    },
+    {
+      "STT": 8,
+      "Version": "E 1.0",
+      "Model_Name": "Decision Tree CART (depth=7, Luật IF-THEN)",
+      "Family": "Decision Tree",
+      "Inheritance_Details": "Cây quyết định minh bạch (Bài giảng 12_Cây quyết định), max_depth=7, min_samples_leaf=20.",
+      "Accuracy": 0.8597,
+      "Precision_50K": 0.7958,
+      "Recall_50K": 0.5619,
+      "F1_50K": 0.6587,
+      "ROC_AUC": 0.9104,
+      "PR_AUC": 0.774,
+      "Brier_Score": 0.0968,
+      "Profit_Std_per_1k": 10291.2,
+      "Profit_Opt_per_1k": 12351.0,
+      "Train_Time_s": 0.17,
+      "Infer_ms_per_1000": 1.99,
+      "Infer_ms_per_sample": 0.002,
+      "Model_Size_MB": 0.01
+    },
+    {
+      "STT": 9,
+      "Version": "S 1.0",
+      "Model_Name": "Kernel SVM (RBF, C=1.5, Scaled Full FE)",
+      "Family": "Support Vector Machine",
+      "Inheritance_Details": "Biên phi tuyến RBF Kernel (Bài giảng 12_SVM) với Platt probability calibration trên Full FE.",
+      "Accuracy": 0.8634,
+      "Precision_50K": 0.7865,
+      "Recall_50K": 0.5944,
+      "F1_50K": 0.6771,
+      "ROC_AUC": 0.897,
+      "PR_AUC": 0.7823,
+      "Brier_Score": 0.1051,
+      "Profit_Std_per_1k": 10812.1,
+      "Profit_Opt_per_1k": 11686.4,
+      "Train_Time_s": 60.04,
+      "Infer_ms_per_1000": 452.13,
+      "Infer_ms_per_sample": 0.452,
+      "Model_Size_MB": 0.73
+    },
+    {
+      "STT": 10,
+      "Version": "F 1.0",
+      "Model_Name": "Deep Neural Network MLP (128-64-32, ReLU)",
+      "Family": "Neural Network (DNN)",
+      "Inheritance_Details": "Mạng nơ-ron đa tầng (Bài giảng 13_ANN & 14_Học sâu): 3 lớp ẩn, Adam, L2=2e-3, EarlyStopping.",
+      "Accuracy": 0.8645,
+      "Precision_50K": 0.7518,
+      "Recall_50K": 0.6531,
+      "F1_50K": 0.699,
+      "ROC_AUC": 0.9196,
+      "PR_AUC": 0.8044,
+      "Brier_Score": 0.094,
+      "Profit_Std_per_1k": 11556.5,
+      "Profit_Opt_per_1k": 12830.4,
+      "Train_Time_s": 2.1,
+      "Infer_ms_per_1000": 2.61,
+      "Infer_ms_per_sample": 0.003,
+      "Model_Size_MB": 0.48
+    },
+    {
+      "STT": 11,
+      "Version": "C 1.1",
+      "Model_Name": "Logistic Regression + Tương tác & BLS/WB",
+      "Family": "Linear Model",
+      "Inheritance_Details": "Kế thừa C 1.0: đưa 40 biến tương tác phi tuyến (log_cap, married_x_edu, BLS, WB), C=1.5.",
+      "Accuracy": 0.8659,
+      "Precision_50K": 0.7568,
+      "Recall_50K": 0.6531,
+      "F1_50K": 0.7011,
+      "ROC_AUC": 0.9201,
+      "PR_AUC": 0.8065,
+      "Brier_Score": 0.0935,
+      "Profit_Std_per_1k": 11604.9,
+      "Profit_Opt_per_1k": 12835.0,
+      "Train_Time_s": 0.32,
+      "Infer_ms_per_1000": 2.48,
+      "Infer_ms_per_sample": 0.002,
+      "Model_Size_MB": 0.0
+    },
+    {
+      "STT": 12,
+      "Version": "G 1.0",
+      "Model_Name": "Extra Trees Bagging (180 cây, depth=18)",
+      "Family": "Bagging Ensemble",
+      "Inheritance_Details": "Học kết hợp Bagging tách ngưỡng ngẫu nhiên (180 cây, min_samples_leaf=3) trên Full FE.",
+      "Accuracy": 0.8668,
+      "Precision_50K": 0.7698,
+      "Recall_50K": 0.6378,
+      "F1_50K": 0.6976,
+      "ROC_AUC": 0.9187,
+      "PR_AUC": 0.8013,
+      "Brier_Score": 0.0948,
+      "Profit_Std_per_1k": 11452.8,
+      "Profit_Opt_per_1k": 12732.8,
+      "Train_Time_s": 0.41,
+      "Infer_ms_per_1000": 11.27,
+      "Infer_ms_per_sample": 0.011,
+      "Model_Size_MB": 11.17
+    },
+    {
+      "STT": 13,
+      "Version": "G 1.1",
+      "Model_Name": "Random Forest Tuned (220 cây, depth=18)",
+      "Family": "Bagging Ensemble",
+      "Inheritance_Details": "Kế thừa G 1.0: Random Forest 220 cây, max_depth=18, min_samples_leaf=3, max_features='sqrt'.",
+      "Accuracy": 0.872,
+      "Precision_50K": 0.7799,
+      "Recall_50K": 0.6531,
+      "F1_50K": 0.7109,
+      "ROC_AUC": 0.9241,
+      "PR_AUC": 0.8243,
+      "Brier_Score": 0.09,
+      "Profit_Std_per_1k": 11820.1,
+      "Profit_Opt_per_1k": 12921.8,
+      "Train_Time_s": 0.55,
+      "Infer_ms_per_1000": 10.17,
+      "Infer_ms_per_sample": 0.01,
+      "Model_Size_MB": 9.49
+    },
+    {
+      "STT": 14,
+      "Version": "H 1.0",
+      "Model_Name": "HistGradientBoosting (Native Boosting)",
+      "Family": "Gradient Boosting",
+      "Inheritance_Details": "Gradient Boosting dạng Histogram của Scikit-Learn (max_iter=200, max_depth=6, L2=3.0).",
+      "Accuracy": 0.8769,
+      "Precision_50K": 0.7925,
+      "Recall_50K": 0.6626,
+      "F1_50K": 0.7218,
+      "ROC_AUC": 0.9318,
+      "PR_AUC": 0.8382,
+      "Brier_Score": 0.0858,
+      "Profit_Std_per_1k": 12107.4,
+      "Profit_Opt_per_1k": 13357.4,
+      "Train_Time_s": 0.64,
+      "Infer_ms_per_1000": 5.63,
+      "Infer_ms_per_sample": 0.006,
+      "Model_Size_MB": 0.22
+    },
+    {
+      "STT": 15,
+      "Version": "I 1.1",
+      "Model_Name": "XGBoost Tuned + Multi-Source FE (Champion)",
+      "Family": "Gradient Boosting",
+      "Inheritance_Details": "Nâng cấp H 1.0: XGBoost binary:logistic (280 cây, depth=5, lr=0.055, L1=0.5, L2=4.0, subsample=0.85).",
+      "Accuracy": 0.8783,
+      "Precision_50K": 0.7896,
+      "Recall_50K": 0.6747,
+      "F1_50K": 0.7276,
+      "ROC_AUC": 0.9325,
+      "PR_AUC": 0.8403,
+      "Brier_Score": 0.0853,
+      "Profit_Std_per_1k": 12301.8,
+      "Profit_Opt_per_1k": 13322.8,
+      "Train_Time_s": 0.53,
+      "Infer_ms_per_1000": 2.87,
+      "Infer_ms_per_sample": 0.003,
+      "Model_Size_MB": 0.16
+    }
+  ],
+  "presets": {
+    "Affluent": {
+      "age": 46,
+      "workclass": "Federal-gov",
+      "education_num": 15,
+      "marital_status": "Married-civ-spouse",
+      "occupation": "Prof-specialty",
+      "relationship": "Husband",
+      "race": "White",
+      "sex": "Male",
+      "capital_gain": 15024,
+      "capital_loss": 0,
+      "hours_per_week": 50,
+      "native_country": "United-States"
+    },
+    "Borderline": {
+      "age": 44,
+      "workclass": "Private",
+      "education_num": 9,
+      "marital_status": "Married-civ-spouse",
+      "occupation": "Machine-op-inspct",
+      "relationship": "Husband",
+      "race": "White",
+      "sex": "Male",
+      "capital_gain": 0,
+      "capital_loss": 0,
+      "hours_per_week": 48,
+      "native_country": "United-States"
+    },
+    "Standard": {
+      "age": 18,
+      "workclass": "Private",
+      "education_num": 9,
+      "marital_status": "Never-married",
+      "occupation": "Handlers-cleaners",
+      "relationship": "Own-child",
+      "race": "White",
+      "sex": "Male",
+      "capital_gain": 2176,
+      "capital_loss": 0,
+      "hours_per_week": 25,
+      "native_country": "United-States"
+    }
+  },
+  "holdout_pool": [
+    {
+      "record_id": "CEN_02362",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 19,
+        "workclass": "Private",
+        "education_num": 10,
+        "marital_status": "Never-married",
+        "occupation": "Adm-clerical",
+        "relationship": "Own-child",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 20,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_03265",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 20,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Sales",
+        "relationship": "Other-relative",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 20,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_02897",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 23,
+        "workclass": "Unknown",
+        "education_num": 3,
+        "marital_status": "Never-married",
+        "occupation": "Unknown",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 50,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_06479",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 39,
+        "workclass": "Federal-gov",
+        "education_num": 15,
+        "marital_status": "Never-married",
+        "occupation": "Prof-specialty",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 55,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_00583",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 29,
+        "workclass": "Local-gov",
+        "education_num": 10,
+        "marital_status": "Divorced",
+        "occupation": "Adm-clerical",
+        "relationship": "Unmarried",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_02251",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 29,
+        "workclass": "Self-emp-not-inc",
+        "education_num": 9,
+        "marital_status": "Never-married",
+        "occupation": "Craft-repair",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 50,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_03246",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 27,
+        "workclass": "Private",
+        "education_num": 7,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Craft-repair",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 1902,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_04208",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 51,
+        "workclass": "Self-emp-not-inc",
+        "education_num": 10,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Craft-repair",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 20,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_01510",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 21,
+        "workclass": "Private",
+        "education_num": 10,
+        "marital_status": "Never-married",
+        "occupation": "Sales",
+        "relationship": "Own-child",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 47,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_03885",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 29,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Never-married",
+        "occupation": "Transport-moving",
+        "relationship": "Other-relative",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 50,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_03640",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 39,
+        "workclass": "Private",
+        "education_num": 13,
+        "marital_status": "Never-married",
+        "occupation": "Exec-managerial",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_05928",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 28,
+        "workclass": "Self-emp-not-inc",
+        "education_num": 13,
+        "marital_status": "Never-married",
+        "occupation": "Tech-support",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 45,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_03567",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 19,
+        "workclass": "Private",
+        "education_num": 4,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Handlers-cleaners",
+        "relationship": "Own-child",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 45,
+        "native_country": "Mexico"
+      }
+    },
+    {
+      "record_id": "CEN_05047",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 26,
+        "workclass": "Local-gov",
+        "education_num": 13,
+        "marital_status": "Never-married",
+        "occupation": "Adm-clerical",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 42,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_04883",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 39,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Divorced",
+        "occupation": "Sales",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 4687,
+        "capital_loss": 0,
+        "hours_per_week": 50,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_02480",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 33,
+        "workclass": "Private",
+        "education_num": 8,
+        "marital_status": "Divorced",
+        "occupation": "Exec-managerial",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_05006",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 36,
+        "workclass": "Private",
+        "education_num": 10,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Craft-repair",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_04449",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 38,
+        "workclass": "Self-emp-not-inc",
+        "education_num": 7,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Exec-managerial",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 1887,
+        "hours_per_week": 45,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_05070",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 45,
+        "workclass": "Private",
+        "education_num": 10,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Adm-clerical",
+        "relationship": "Wife",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 1902,
+        "hours_per_week": 35,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_01440",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 41,
+        "workclass": "Private",
+        "education_num": 13,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Craft-repair",
+        "relationship": "Husband",
+        "race": "Asian-Pac-Islander",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "Unknown"
+      }
+    },
+    {
+      "record_id": "CEN_05421",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 23,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Never-married",
+        "occupation": "Other-service",
+        "relationship": "Own-child",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_05252",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 31,
+        "workclass": "Private",
+        "education_num": 10,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Handlers-cleaners",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 45,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_00486",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 25,
+        "workclass": "Self-emp-inc",
+        "education_num": 13,
+        "marital_status": "Never-married",
+        "occupation": "Adm-clerical",
+        "relationship": "Own-child",
+        "race": "Asian-Pac-Islander",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_04682",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 40,
+        "workclass": "Self-emp-not-inc",
+        "education_num": 12,
+        "marital_status": "Never-married",
+        "occupation": "Prof-specialty",
+        "relationship": "Own-child",
+        "race": "Black",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 2,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_00223",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 36,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Craft-repair",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_01049",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 20,
+        "workclass": "Unknown",
+        "education_num": 10,
+        "marital_status": "Never-married",
+        "occupation": "Unknown",
+        "relationship": "Own-child",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 56,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_01079",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 40,
+        "workclass": "Private",
+        "education_num": 4,
+        "marital_status": "Divorced",
+        "occupation": "Farming-fishing",
+        "relationship": "Unmarried",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_06165",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 52,
+        "workclass": "Private",
+        "education_num": 5,
+        "marital_status": "Widowed",
+        "occupation": "Adm-clerical",
+        "relationship": "Unmarried",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_03565",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 63,
+        "workclass": "Unknown",
+        "education_num": 13,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Unknown",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 2179,
+        "hours_per_week": 45,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_00584",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 49,
+        "workclass": "Private",
+        "education_num": 10,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Exec-managerial",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 7298,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_02240",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 39,
+        "workclass": "Federal-gov",
+        "education_num": 10,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Adm-clerical",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_02635",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 32,
+        "workclass": "State-gov",
+        "education_num": 14,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Prof-specialty",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 50,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_01208",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 49,
+        "workclass": "Private",
+        "education_num": 11,
+        "marital_status": "Never-married",
+        "occupation": "Exec-managerial",
+        "relationship": "Unmarried",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_04971",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 37,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Other-service",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 45,
+        "native_country": "Unknown"
+      }
+    },
+    {
+      "record_id": "CEN_02947",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 24,
+        "workclass": "Private",
+        "education_num": 13,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Prof-specialty",
+        "relationship": "Wife",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_02733",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 66,
+        "workclass": "Self-emp-not-inc",
+        "education_num": 5,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Farming-fishing",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 25,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_06463",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 44,
+        "workclass": "Private",
+        "education_num": 7,
+        "marital_status": "Separated",
+        "occupation": "Other-service",
+        "relationship": "Unmarried",
+        "race": "Black",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 30,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_05772",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 42,
+        "workclass": "Self-emp-inc",
+        "education_num": 9,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Exec-managerial",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 1977,
+        "hours_per_week": 60,
+        "native_country": "Italy"
+      }
+    },
+    {
+      "record_id": "CEN_05631",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 31,
+        "workclass": "Private",
+        "education_num": 10,
+        "marital_status": "Never-married",
+        "occupation": "Craft-repair",
+        "relationship": "Unmarried",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 42,
+        "native_country": "Mexico"
+      }
+    },
+    {
+      "record_id": "CEN_01817",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 42,
+        "workclass": "State-gov",
+        "education_num": 9,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Exec-managerial",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_02076",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 41,
+        "workclass": "Private",
+        "education_num": 13,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Sales",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 55,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_01081",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 25,
+        "workclass": "Private",
+        "education_num": 10,
+        "marital_status": "Never-married",
+        "occupation": "Tech-support",
+        "relationship": "Own-child",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_03247",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 55,
+        "workclass": "Self-emp-not-inc",
+        "education_num": 12,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Sales",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 60,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_05526",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 61,
+        "workclass": "Local-gov",
+        "education_num": 9,
+        "marital_status": "Widowed",
+        "occupation": "Prof-specialty",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_00816",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 56,
+        "workclass": "Private",
+        "education_num": 11,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Craft-repair",
+        "relationship": "Husband",
+        "race": "Black",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_00431",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 53,
+        "workclass": "Private",
+        "education_num": 10,
+        "marital_status": "Widowed",
+        "occupation": "Exec-managerial",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 54,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_04477",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 33,
+        "workclass": "Private",
+        "education_num": 11,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Transport-moving",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_05110",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 19,
+        "workclass": "Private",
+        "education_num": 10,
+        "marital_status": "Never-married",
+        "occupation": "Other-service",
+        "relationship": "Own-child",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 3,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_02954",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 42,
+        "workclass": "Private",
+        "education_num": 10,
+        "marital_status": "Divorced",
+        "occupation": "Sales",
+        "relationship": "Unmarried",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 43,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_00376",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 29,
+        "workclass": "Private",
+        "education_num": 14,
+        "marital_status": "Never-married",
+        "occupation": "Prof-specialty",
+        "relationship": "Not-in-family",
+        "race": "Black",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 42,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_01551",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 47,
+        "workclass": "Private",
+        "education_num": 15,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Sales",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 45,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_02784",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 40,
+        "workclass": "Private",
+        "education_num": 10,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Machine-op-inspct",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_01959",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 46,
+        "workclass": "Self-emp-not-inc",
+        "education_num": 9,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Sales",
+        "relationship": "Husband",
+        "race": "Black",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 60,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_04517",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 49,
+        "workclass": "Private",
+        "education_num": 12,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Prof-specialty",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 45,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_01784",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 38,
+        "workclass": "Private",
+        "education_num": 16,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Exec-managerial",
+        "relationship": "Wife",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 99999,
+        "capital_loss": 0,
+        "hours_per_week": 36,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_04298",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 44,
+        "workclass": "Self-emp-not-inc",
+        "education_num": 9,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Farming-fishing",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_05150",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 43,
+        "workclass": "Self-emp-not-inc",
+        "education_num": 14,
+        "marital_status": "Never-married",
+        "occupation": "Exec-managerial",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_00895",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 18,
+        "workclass": "Private",
+        "education_num": 7,
+        "marital_status": "Never-married",
+        "occupation": "Sales",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 15,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_03947",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 43,
+        "workclass": "Private",
+        "education_num": 14,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Exec-managerial",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 1902,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_02994",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 20,
+        "workclass": "Unknown",
+        "education_num": 9,
+        "marital_status": "Married-spouse-absent",
+        "occupation": "Unknown",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 35,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_04733",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 35,
+        "workclass": "Private",
+        "education_num": 12,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Adm-clerical",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_04650",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 47,
+        "workclass": "Private",
+        "education_num": 11,
+        "marital_status": "Never-married",
+        "occupation": "Prof-specialty",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_06483",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 45,
+        "workclass": "State-gov",
+        "education_num": 9,
+        "marital_status": "Divorced",
+        "occupation": "Adm-clerical",
+        "relationship": "Other-relative",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_05322",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 50,
+        "workclass": "Self-emp-inc",
+        "education_num": 14,
+        "marital_status": "Never-married",
+        "occupation": "Prof-specialty",
+        "relationship": "Not-in-family",
+        "race": "Black",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 50,
+        "native_country": "Trinadad&Tobago"
+      }
+    },
+    {
+      "record_id": "CEN_01846",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 33,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Transport-moving",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 60,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_00687",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 47,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Sales",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_00278",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 33,
+        "workclass": "Private",
+        "education_num": 13,
+        "marital_status": "Separated",
+        "occupation": "Prof-specialty",
+        "relationship": "Other-relative",
+        "race": "Black",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "Jamaica"
+      }
+    },
+    {
+      "record_id": "CEN_02347",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 22,
+        "workclass": "Private",
+        "education_num": 10,
+        "marital_status": "Never-married",
+        "occupation": "Other-service",
+        "relationship": "Own-child",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 25,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_00898",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 38,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Sales",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 55,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_04086",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 45,
+        "workclass": "Unknown",
+        "education_num": 5,
+        "marital_status": "Separated",
+        "occupation": "Unknown",
+        "relationship": "Own-child",
+        "race": "Black",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_04009",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 45,
+        "workclass": "Federal-gov",
+        "education_num": 9,
+        "marital_status": "Divorced",
+        "occupation": "Tech-support",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 4865,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_01997",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 33,
+        "workclass": "Private",
+        "education_num": 10,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Sales",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 20,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_06443",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 35,
+        "workclass": "Private",
+        "education_num": 10,
+        "marital_status": "Divorced",
+        "occupation": "Sales",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 35,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_03036",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 36,
+        "workclass": "Self-emp-not-inc",
+        "education_num": 13,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Farming-fishing",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 50,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_03228",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 29,
+        "workclass": "Local-gov",
+        "education_num": 11,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Protective-serv",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 7688,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_04381",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 19,
+        "workclass": "Unknown",
+        "education_num": 10,
+        "marital_status": "Never-married",
+        "occupation": "Unknown",
+        "relationship": "Own-child",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 24,
+        "native_country": "Canada"
+      }
+    },
+    {
+      "record_id": "CEN_02647",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 30,
+        "workclass": "Private",
+        "education_num": 13,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Craft-repair",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_05676",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 47,
+        "workclass": "Private",
+        "education_num": 11,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Prof-specialty",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_01272",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 49,
+        "workclass": "Federal-gov",
+        "education_num": 9,
+        "marital_status": "Widowed",
+        "occupation": "Adm-clerical",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_04078",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 33,
+        "workclass": "Federal-gov",
+        "education_num": 9,
+        "marital_status": "Never-married",
+        "occupation": "Exec-managerial",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_02335",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 72,
+        "workclass": "Unknown",
+        "education_num": 13,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Unknown",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 3,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_02108",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 42,
+        "workclass": "Local-gov",
+        "education_num": 13,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Exec-managerial",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 1977,
+        "hours_per_week": 48,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_02815",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 19,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Never-married",
+        "occupation": "Handlers-cleaners",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_04744",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 31,
+        "workclass": "Private",
+        "education_num": 13,
+        "marital_status": "Never-married",
+        "occupation": "Prof-specialty",
+        "relationship": "Own-child",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 25,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_03478",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 41,
+        "workclass": "Private",
+        "education_num": 13,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Prof-specialty",
+        "relationship": "Wife",
+        "race": "Black",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 35,
+        "native_country": "Haiti"
+      }
+    },
+    {
+      "record_id": "CEN_02165",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 39,
+        "workclass": "Private",
+        "education_num": 8,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Transport-moving",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 15024,
+        "capital_loss": 0,
+        "hours_per_week": 70,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_01384",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 27,
+        "workclass": "Unknown",
+        "education_num": 10,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Unknown",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 419,
+        "hours_per_week": 20,
+        "native_country": "Mexico"
+      }
+    },
+    {
+      "record_id": "CEN_02826",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 78,
+        "workclass": "Self-emp-inc",
+        "education_num": 13,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Exec-managerial",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 9386,
+        "capital_loss": 0,
+        "hours_per_week": 45,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_00570",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 25,
+        "workclass": "Private",
+        "education_num": 13,
+        "marital_status": "Separated",
+        "occupation": "Exec-managerial",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_03602",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 22,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Never-married",
+        "occupation": "Sales",
+        "relationship": "Own-child",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "Unknown"
+      }
+    },
+    {
+      "record_id": "CEN_00595",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 22,
+        "workclass": "Private",
+        "education_num": 10,
+        "marital_status": "Never-married",
+        "occupation": "Adm-clerical",
+        "relationship": "Own-child",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_01281",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 28,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Sales",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 50,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_03653",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 57,
+        "workclass": "Self-emp-not-inc",
+        "education_num": 10,
+        "marital_status": "Separated",
+        "occupation": "Sales",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 35,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_03456",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 19,
+        "workclass": "Local-gov",
+        "education_num": 9,
+        "marital_status": "Divorced",
+        "occupation": "Exec-managerial",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 35,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_02806",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 27,
+        "workclass": "Private",
+        "education_num": 11,
+        "marital_status": "Never-married",
+        "occupation": "Prof-specialty",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 1876,
+        "hours_per_week": 36,
+        "native_country": "Canada"
+      }
+    },
+    {
+      "record_id": "CEN_01778",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 28,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Never-married",
+        "occupation": "Transport-moving",
+        "relationship": "Unmarried",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 55,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_00621",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 18,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Never-married",
+        "occupation": "Handlers-cleaners",
+        "relationship": "Own-child",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 2176,
+        "capital_loss": 0,
+        "hours_per_week": 25,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_00563",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 41,
+        "workclass": "Self-emp-not-inc",
+        "education_num": 10,
+        "marital_status": "Divorced",
+        "occupation": "Other-service",
+        "relationship": "Unmarried",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 45,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_05269",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 38,
+        "workclass": "Self-emp-not-inc",
+        "education_num": 6,
+        "marital_status": "Separated",
+        "occupation": "Machine-op-inspct",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_05445",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 41,
+        "workclass": "Private",
+        "education_num": 10,
+        "marital_status": "Divorced",
+        "occupation": "Sales",
+        "relationship": "Unmarried",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 48,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_03698",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 26,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Craft-repair",
+        "relationship": "Husband",
+        "race": "Black",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 1848,
+        "hours_per_week": 60,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_02205",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 57,
+        "workclass": "Self-emp-not-inc",
+        "education_num": 14,
+        "marital_status": "Never-married",
+        "occupation": "Farming-fishing",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 20,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_06167",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 47,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Machine-op-inspct",
+        "relationship": "Wife",
+        "race": "Black",
+        "sex": "Female",
+        "capital_gain": 15024,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_04525",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 36,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Never-married",
+        "occupation": "Other-service",
+        "relationship": "Not-in-family",
+        "race": "Black",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_03167",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 32,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Never-married",
+        "occupation": "Machine-op-inspct",
+        "relationship": "Unmarried",
+        "race": "Black",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_01897",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 48,
+        "workclass": "Private",
+        "education_num": 13,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Adm-clerical",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 7688,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_06484",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 42,
+        "workclass": "State-gov",
+        "education_num": 14,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Prof-specialty",
+        "relationship": "Wife",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 20,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_00047",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 50,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Divorced",
+        "occupation": "Sales",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 60,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_02810",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 30,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Separated",
+        "occupation": "Adm-clerical",
+        "relationship": "Unmarried",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_04911",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 52,
+        "workclass": "Private",
+        "education_num": 10,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Adm-clerical",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_01046",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 29,
+        "workclass": "Unknown",
+        "education_num": 9,
+        "marital_status": "Separated",
+        "occupation": "Unknown",
+        "relationship": "Unmarried",
+        "race": "Black",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 20,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_05500",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 50,
+        "workclass": "Self-emp-not-inc",
+        "education_num": 9,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Farming-fishing",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 30,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_02618",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 21,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Never-married",
+        "occupation": "Machine-op-inspct",
+        "relationship": "Own-child",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_05313",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 37,
+        "workclass": "Private",
+        "education_num": 13,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Tech-support",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 50,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_04265",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 28,
+        "workclass": "Private",
+        "education_num": 11,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Prof-specialty",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 99999,
+        "capital_loss": 0,
+        "hours_per_week": 50,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_06240",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 39,
+        "workclass": "Private",
+        "education_num": 11,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Tech-support",
+        "relationship": "Husband",
+        "race": "Asian-Pac-Islander",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "Philippines"
+      }
+    },
+    {
+      "record_id": "CEN_02705",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 37,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Tech-support",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 80,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_04278",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 40,
+        "workclass": "Private",
+        "education_num": 5,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Handlers-cleaners",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_03030",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 21,
+        "workclass": "Private",
+        "education_num": 10,
+        "marital_status": "Never-married",
+        "occupation": "Other-service",
+        "relationship": "Own-child",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 30,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_03517",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 26,
+        "workclass": "Private",
+        "education_num": 13,
+        "marital_status": "Never-married",
+        "occupation": "Exec-managerial",
+        "relationship": "Own-child",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 2463,
+        "capital_loss": 0,
+        "hours_per_week": 35,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_03326",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 25,
+        "workclass": "Private",
+        "education_num": 13,
+        "marital_status": "Never-married",
+        "occupation": "Exec-managerial",
+        "relationship": "Not-in-family",
+        "race": "Black",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 38,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_04404",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 55,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Transport-moving",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 60,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_05507",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 21,
+        "workclass": "Private",
+        "education_num": 12,
+        "marital_status": "Never-married",
+        "occupation": "Other-service",
+        "relationship": "Not-in-family",
+        "race": "Black",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 35,
+        "native_country": "Jamaica"
+      }
+    },
+    {
+      "record_id": "CEN_00982",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 38,
+        "workclass": "Self-emp-not-inc",
+        "education_num": 13,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Sales",
+        "relationship": "Wife",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 60,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_05875",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 41,
+        "workclass": "Private",
+        "education_num": 14,
+        "marital_status": "Never-married",
+        "occupation": "Prof-specialty",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 27828,
+        "capital_loss": 0,
+        "hours_per_week": 35,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_02314",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 28,
+        "workclass": "Self-emp-not-inc",
+        "education_num": 10,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Craft-repair",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_04297",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 29,
+        "workclass": "Private",
+        "education_num": 13,
+        "marital_status": "Never-married",
+        "occupation": "Prof-specialty",
+        "relationship": "Not-in-family",
+        "race": "Other",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 50,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_02850",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 31,
+        "workclass": "Private",
+        "education_num": 10,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Exec-managerial",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_04131",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 22,
+        "workclass": "Private",
+        "education_num": 10,
+        "marital_status": "Never-married",
+        "occupation": "Protective-serv",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_01756",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 44,
+        "workclass": "Private",
+        "education_num": 13,
+        "marital_status": "Never-married",
+        "occupation": "Adm-clerical",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 1617,
+        "hours_per_week": 20,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_01449",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 59,
+        "workclass": "Self-emp-inc",
+        "education_num": 3,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Farming-fishing",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "Italy"
+      }
+    },
+    {
+      "record_id": "CEN_06007",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 34,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Transport-moving",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_02832",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 36,
+        "workclass": "Private",
+        "education_num": 10,
+        "marital_status": "Divorced",
+        "occupation": "Other-service",
+        "relationship": "Unmarried",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "Mexico"
+      }
+    },
+    {
+      "record_id": "CEN_04349",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 24,
+        "workclass": "Private",
+        "education_num": 13,
+        "marital_status": "Never-married",
+        "occupation": "Adm-clerical",
+        "relationship": "Own-child",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 39,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_00147",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 60,
+        "workclass": "Unknown",
+        "education_num": 9,
+        "marital_status": "Widowed",
+        "occupation": "Unknown",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 35,
+        "native_country": "Poland"
+      }
+    },
+    {
+      "record_id": "CEN_05121",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 25,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Never-married",
+        "occupation": "Machine-op-inspct",
+        "relationship": "Not-in-family",
+        "race": "Black",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 28,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_02079",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 38,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Exec-managerial",
+        "relationship": "Wife",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 60,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_04813",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 32,
+        "workclass": "Federal-gov",
+        "education_num": 10,
+        "marital_status": "Divorced",
+        "occupation": "Adm-clerical",
+        "relationship": "Unmarried",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_05868",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 29,
+        "workclass": "Private",
+        "education_num": 10,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Prof-specialty",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_05012",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 18,
+        "workclass": "Private",
+        "education_num": 6,
+        "marital_status": "Never-married",
+        "occupation": "Other-service",
+        "relationship": "Own-child",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 30,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_01026",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 58,
+        "workclass": "Self-emp-not-inc",
+        "education_num": 9,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Farming-fishing",
+        "relationship": "Husband",
+        "race": "Asian-Pac-Islander",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 30,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_04949",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 64,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Machine-op-inspct",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_03601",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 50,
+        "workclass": "Private",
+        "education_num": 13,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Adm-clerical",
+        "relationship": "Wife",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_04372",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 26,
+        "workclass": "Private",
+        "education_num": 10,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Machine-op-inspct",
+        "relationship": "Husband",
+        "race": "Black",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_03166",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 25,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Other-service",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 30,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_01534",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 48,
+        "workclass": "Private",
+        "education_num": 7,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Machine-op-inspct",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_04309",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 20,
+        "workclass": "Private",
+        "education_num": 5,
+        "marital_status": "Never-married",
+        "occupation": "Machine-op-inspct",
+        "relationship": "Own-child",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 11,
+        "native_country": "Nicaragua"
+      }
+    },
+    {
+      "record_id": "CEN_05213",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 26,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Farming-fishing",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 55,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_06260",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 20,
+        "workclass": "Private",
+        "education_num": 10,
+        "marital_status": "Never-married",
+        "occupation": "Other-service",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_02549",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 38,
+        "workclass": "Private",
+        "education_num": 13,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Machine-op-inspct",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "Iran"
+      }
+    },
+    {
+      "record_id": "CEN_00542",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 38,
+        "workclass": "Private",
+        "education_num": 13,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Exec-managerial",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 7688,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_00736",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 73,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Transport-moving",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 16,
+        "native_country": "Canada"
+      }
+    },
+    {
+      "record_id": "CEN_06164",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 43,
+        "workclass": "Local-gov",
+        "education_num": 10,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Other-service",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_00239",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 19,
+        "workclass": "Unknown",
+        "education_num": 10,
+        "marital_status": "Never-married",
+        "occupation": "Unknown",
+        "relationship": "Own-child",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 25,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_04811",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 60,
+        "workclass": "Private",
+        "education_num": 12,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Adm-clerical",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 35,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_00767",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 29,
+        "workclass": "Federal-gov",
+        "education_num": 15,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Prof-specialty",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 80,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_05160",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 30,
+        "workclass": "State-gov",
+        "education_num": 9,
+        "marital_status": "Never-married",
+        "occupation": "Other-service",
+        "relationship": "Not-in-family",
+        "race": "Black",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_04520",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 38,
+        "workclass": "Local-gov",
+        "education_num": 14,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Prof-specialty",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_05387",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 61,
+        "workclass": "Private",
+        "education_num": 3,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Handlers-cleaners",
+        "relationship": "Husband",
+        "race": "Asian-Pac-Islander",
+        "sex": "Male",
+        "capital_gain": 7298,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "Philippines"
+      }
+    },
+    {
+      "record_id": "CEN_03250",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 36,
+        "workclass": "Private",
+        "education_num": 3,
+        "marital_status": "Separated",
+        "occupation": "Machine-op-inspct",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_05000",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 27,
+        "workclass": "Private",
+        "education_num": 13,
+        "marital_status": "Never-married",
+        "occupation": "Sales",
+        "relationship": "Own-child",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_03218",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 29,
+        "workclass": "Private",
+        "education_num": 13,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Sales",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 45,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_05075",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 43,
+        "workclass": "Private",
+        "education_num": 10,
+        "marital_status": "Never-married",
+        "occupation": "Exec-managerial",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 50,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_03026",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 18,
+        "workclass": "Private",
+        "education_num": 7,
+        "marital_status": "Never-married",
+        "occupation": "Other-service",
+        "relationship": "Own-child",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 15,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_01577",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 52,
+        "workclass": "Self-emp-not-inc",
+        "education_num": 9,
+        "marital_status": "Widowed",
+        "occupation": "Other-service",
+        "relationship": "Other-relative",
+        "race": "Black",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_05842",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 36,
+        "workclass": "Private",
+        "education_num": 14,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Exec-managerial",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 50,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_00509",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 49,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Adm-clerical",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_02770",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 20,
+        "workclass": "Federal-gov",
+        "education_num": 10,
+        "marital_status": "Never-married",
+        "occupation": "Adm-clerical",
+        "relationship": "Other-relative",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_06405",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 30,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Transport-moving",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 65,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_03605",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 53,
+        "workclass": "Self-emp-not-inc",
+        "education_num": 14,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Exec-managerial",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 1977,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_02855",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 56,
+        "workclass": "Local-gov",
+        "education_num": 13,
+        "marital_status": "Divorced",
+        "occupation": "Exec-managerial",
+        "relationship": "Unmarried",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_05750",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 37,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Transport-moving",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 42,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_05337",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 37,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Farming-fishing",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 30,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_06337",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 37,
+        "workclass": "Private",
+        "education_num": 3,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Machine-op-inspct",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "Mexico"
+      }
+    },
+    {
+      "record_id": "CEN_02969",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 22,
+        "workclass": "Unknown",
+        "education_num": 10,
+        "marital_status": "Never-married",
+        "occupation": "Unknown",
+        "relationship": "Own-child",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "Iran"
+      }
+    },
+    {
+      "record_id": "CEN_04923",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 53,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Widowed",
+        "occupation": "Craft-repair",
+        "relationship": "Unmarried",
+        "race": "Black",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_00404",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 27,
+        "workclass": "Private",
+        "education_num": 13,
+        "marital_status": "Never-married",
+        "occupation": "Craft-repair",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 45,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_03636",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 30,
+        "workclass": "State-gov",
+        "education_num": 13,
+        "marital_status": "Married-spouse-absent",
+        "occupation": "Adm-clerical",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_00988",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 44,
+        "workclass": "Local-gov",
+        "education_num": 16,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Prof-specialty",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 36,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_01155",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 42,
+        "workclass": "Private",
+        "education_num": 13,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Prof-specialty",
+        "relationship": "Wife",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 55,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_02630",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 28,
+        "workclass": "Private",
+        "education_num": 13,
+        "marital_status": "Never-married",
+        "occupation": "Craft-repair",
+        "relationship": "Own-child",
+        "race": "Black",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_02793",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 21,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Never-married",
+        "occupation": "Adm-clerical",
+        "relationship": "Own-child",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 44,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_00810",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 25,
+        "workclass": "Private",
+        "education_num": 10,
+        "marital_status": "Divorced",
+        "occupation": "Machine-op-inspct",
+        "relationship": "Own-child",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_04536",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 22,
+        "workclass": "Private",
+        "education_num": 10,
+        "marital_status": "Never-married",
+        "occupation": "Handlers-cleaners",
+        "relationship": "Own-child",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 30,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_04096",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 36,
+        "workclass": "State-gov",
+        "education_num": 9,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Protective-serv",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 48,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_02228",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 25,
+        "workclass": "Private",
+        "education_num": 10,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Craft-repair",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_04026",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 18,
+        "workclass": "Private",
+        "education_num": 4,
+        "marital_status": "Never-married",
+        "occupation": "Sales",
+        "relationship": "Own-child",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 30,
+        "native_country": "Mexico"
+      }
+    },
+    {
+      "record_id": "CEN_04443",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 40,
+        "workclass": "Unknown",
+        "education_num": 11,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Unknown",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 15,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_01958",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 24,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Never-married",
+        "occupation": "Other-service",
+        "relationship": "Own-child",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "Mexico"
+      }
+    },
+    {
+      "record_id": "CEN_04948",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 37,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Craft-repair",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 46,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_02352",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 24,
+        "workclass": "Private",
+        "education_num": 13,
+        "marital_status": "Never-married",
+        "occupation": "Exec-managerial",
+        "relationship": "Own-child",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_04832",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 22,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Never-married",
+        "occupation": "Sales",
+        "relationship": "Own-child",
+        "race": "White",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_02475",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 28,
+        "workclass": "Private",
+        "education_num": 14,
+        "marital_status": "Never-married",
+        "occupation": "Prof-specialty",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 50,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_05305",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 50,
+        "workclass": "Private",
+        "education_num": 3,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Machine-op-inspct",
+        "relationship": "Wife",
+        "race": "Asian-Pac-Islander",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 35,
+        "native_country": "Philippines"
+      }
+    },
+    {
+      "record_id": "CEN_01237",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 38,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Craft-repair",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 50,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_05324",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 40,
+        "workclass": "Federal-gov",
+        "education_num": 10,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Farming-fishing",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_00198",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 25,
+        "workclass": "Private",
+        "education_num": 13,
+        "marital_status": "Never-married",
+        "occupation": "Adm-clerical",
+        "relationship": "Not-in-family",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_04079",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 51,
+        "workclass": "Self-emp-inc",
+        "education_num": 9,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Exec-managerial",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 70,
+        "native_country": "United-States"
+      }
+    },
+    {
+      "record_id": "CEN_06087",
+      "actual_label": "<=50K",
+      "profile": {
+        "age": 47,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Separated",
+        "occupation": "Prof-specialty",
+        "relationship": "Other-relative",
+        "race": "Other",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "Puerto-Rico"
+      }
+    },
+    {
+      "record_id": "CEN_00829",
+      "actual_label": ">50K",
+      "profile": {
+        "age": 31,
+        "workclass": "Private",
+        "education_num": 9,
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Machine-op-inspct",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 40,
+        "native_country": "United-States"
+      }
+    }
+  ]
+}

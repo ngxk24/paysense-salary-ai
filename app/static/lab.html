@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PaySense AI Model Lab | So sánh 15 Mô hình &amp; Kiểm định Công bằng</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+          <polyline points="16 7 22 7 22 13" />
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">PaySense AI Lab</div>
+        <div class="brand-sub">15-Model Benchmark &amp; Fairness Audit</div>
+      </div>
+    </a>
+
+    <nav class="nav-tabs" aria-label="Điều hướng phòng thí nghiệm">
+      <button type="button" class="tab-btn active" data-tab="single">Kiểm thử Holdout</button>
+      <button type="button" class="tab-btn" data-tab="batch">Làm sạch CSV lô</button>
+      <button type="button" class="tab-btn" data-tab="benchmark">So sánh 15 Mô hình</button>
+      <button type="button" class="tab-btn" data-tab="business">Đóng gói &amp; SLA</button>
+    </nav>
+
+    <div style="display:flex; gap:8px; align-items:center;">
+      <a class="portal-link" href="/">Về Cổng PaySense AI</a>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <div class="page-head">
+    <div>
+      <h1>Phòng thí nghiệm kiểm định 15 Mô hình Dự báo Thu nhập</h1>
+      <p>Đánh giá độc lập trên 6.508 hồ sơ Holdout (0 bản sao trùng lặp) kết hợp 5-Fold CV, McNemar, Ablation và Kiểm toán Công bằng.</p>
+    </div>
+    <div class="head-badges">
+      <span class="badge-pill high" id="hdr-model">Champion: I 1.1 XGBoost</span>
+      <span class="badge-pill" id="hdr-acc">Acc: 87,83%</span>
+      <span class="badge-pill" id="hdr-auc">ROC-AUC: 0,9325</span>
+    </div>
+  </div>
+
+  <!-- TAB 1: HOLDOUT TESTER -->
+  <section id="tab-single" class="tab-panel active">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title"><span>Kiểm thử hồ sơ Holdout &amp; đối chiếu nhãn thực tế</span></div>
+
+        <div class="holdout-bar">
+          <strong style="font-size:0.81rem;">Bốc mẫu Holdout:</strong>
+          <select id="holdout-filter" aria-label="Lọc theo nhãn thực tế">
+            <option value="ALL">Ngẫu nhiên mọi nhãn</option>
+            <option value=">50K">Chỉ nhóm &gt;50K</option>
+            <option value="<=50K">Chỉ nhóm ≤50K</option>
+          </select>
+          <button type="button" class="btn-primary" onclick="loadRandomHoldout()">Bốc hồ sơ mới</button>
+          <span class="session-score" id="session-score">Phiên test Holdout: chưa chạy</span>
+        </div>
+
+        <div class="preset-bar">
+          <button type="button" class="preset-btn high" onclick="loadPreset('Affluent')">Mẫu chuẩn &gt;50K</button>
+          <button type="button" class="preset-btn mid" onclick="loadPreset('Borderline')">Mẫu ranh giới</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('Standard')">Mẫu chuẩn ≤50K</button>
+        </div>
+
+        <div class="whatif-bar">
+          <span>Kịch bản thử nghiệm nhanh:</span>
+          <button type="button" class="whatif-btn" onclick="applyWhatIf('upgrade_edu')">Nâng lên Thạc sĩ + Quản lý</button>
+          <button type="button" class="whatif-btn" onclick="applyWhatIf('add_capital')">Thêm lãi đầu tư $8.000</button>
+          <button type="button" class="whatif-btn" onclick="applyWhatIf('parttime')">Giảm về bán thời gian 25h</button>
+        </div>
+
+        <form id="single-form">
+          <div class="form-grid">
+            <div class="field"><label>Tuổi (age)</label><input type="number" name="age" value="44" min="17" max="90" required /></div>
+            <div class="field"><label>Bậc học vấn (1–16)</label><input type="number" name="education_num" value="14" min="1" max="16" required /></div>
+            <div class="field"><label>Giờ làm / tuần</label><input type="number" name="hours_per_week" value="48" min="1" max="99" required /></div>
+            <div class="field"><label>Lãi đầu tư (Capital Gain)</label><input type="number" name="capital_gain" value="7298" min="0" max="99999" required /></div>
+            <div class="field"><label>Lỗ đầu tư (Capital Loss)</label><input type="number" name="capital_loss" value="0" min="0" max="5000" required /></div>
+            <div class="field">
+              <label>Giới tính (sex)</label>
+              <select name="sex"><option value="Male">Male</option><option value="Female">Female</option></select>
+            </div>
+            <div class="field">
+              <label>Khu vực làm việc</label>
+              <select name="workclass">
+                <option>Private</option><option>Self-emp-inc</option><option>Self-emp-not-inc</option>
+                <option>Federal-gov</option><option>State-gov</option><option>Local-gov</option><option>Unknown</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Tình trạng hôn nhân</label>
+              <select name="marital_status">
+                <option>Married-civ-spouse</option><option>Never-married</option><option>Divorced</option>
+                <option>Separated</option><option>Widowed</option><option>Married-spouse-absent</option><option>Married-AF-spouse</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Nhóm nghề nghiệp</label>
+              <select name="occupation">
+                <option>Exec-managerial</option><option>Prof-specialty</option><option>Tech-support</option>
+                <option>Protective-serv</option><option>Sales</option><option>Craft-repair</option>
+                <option>Transport-moving</option><option>Adm-clerical</option><option>Machine-op-inspct</option>
+                <option>Farming-fishing</option><option>Handlers-cleaners</option><option>Other-service</option><option>Unknown</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Vai trò hộ gia đình</label>
+              <select name="relationship">
+                <option>Husband</option><option>Wife</option><option>Not-in-family</option>
+                <option>Own-child</option><option>Unmarried</option><option>Other-relative</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Nhân khẩu học (race)</label>
+              <select name="race">
+                <option>White</option><option>Asian-Pac-Islander</option><option>Black</option>
+                <option>Amer-Indian-Eskimo</option><option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Quốc gia gốc</label>
+              <input type="text" name="native_country" value="United-States" />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <label class="toggle-wrap">
+              <input type="checkbox" id="profit-opt-toggle" />
+              <span>Bật ngưỡng Tối ưu Lợi nhuận Bayes (t* = 0,2917)</span>
+            </label>
+            <button type="submit" class="btn-primary">Chạy XGBoost &amp; TreeSHAP</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Kết quả phân lớp &amp; Giải thích TreeSHAP</span></div>
+        <div id="gt-comparison-slot"></div>
+        <div id="single-result-body">
+          <p class="subtitle">Chọn hồ sơ Holdout hoặc nhấn Chạy mô hình để xem phân tích chi tiết.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: BATCH DIRTY DATA -->
+  <section id="tab-batch" class="tab-panel">
+    <div class="card">
+      <div class="card-title"><span>Kiểm định làm sạch CSV bẩn &amp; tính ROI Chiến dịch</span></div>
+      <p class="subtitle">Tệp mẫu chứa 50 bản ghi gốc từ salary.csv (có 18 hồ sơ dính dấu '?' ẩn ở workclass/occupation và 100% ô chuỗi có khoảng trắng đầu).</p>
+      <div class="upload-zone">
+        <input type="file" id="batch-file" accept=".csv" />
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn-primary" onclick="uploadBatch()">Tải lên &amp; Chấm điểm</button>
+          <button type="button" class="btn-secondary" onclick="runSampleBatch()">Chạy thử 50 hồ sơ bẩn</button>
+          <a class="btn-secondary" href="/api/sample-batch" download>Tải tệp mẫu</a>
+          <a class="btn-primary" id="btn-download-batch" href="/api/download-last-batch" style="display:none;">Xuất kết quả CSV</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="batch-output-card" style="margin-top:18px; display:none;">
+      <div class="card-title"><span>Thống kê tự động làm sạch &amp; Hiệu quả lợi nhuận chiến dịch</span></div>
+      <div class="kpi-strip" id="batch-clean-kpis"></div>
+      <div class="kpi-strip" id="batch-kpis"></div>
+      <div class="table-wrap">
+        <table id="batch-table">
+          <thead>
+            <tr>
+              <th>STT</th><th>Tuổi</th><th>Học vấn</th><th>Khu vực (sạch)</th><th>Nghề nghiệp (sạch)</th>
+              <th>Giờ/tuần</th><th>Capital Gain</th><th>XS &gt;50K</th><th>Dự báo</th><th>Phân khúc</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: 15-MODEL BENCHMARK & FAIRNESS -->
+  <section id="tab-benchmark" class="tab-panel">
+    <div class="card">
+      <div class="card-title"><span>Bảng so sánh 15 Mô hình có độ chính xác tăng dần (Holdout N = 6.508)</span></div>
+      <div class="kpi-strip" id="cv-kpis"></div>
+      <div class="table-wrap">
+        <table id="bench-table">
+          <thead>
+            <tr>
+              <th>STT</th><th>Phiên bản</th><th>Tên Mô hình</th><th>Họ thuật toán</th>
+              <th>Accuracy</th><th>F1 (&gt;50K)</th><th>ROC-AUC</th><th>PR-AUC</th>
+              <th>Brier</th><th>Lãi Bayes / 1k</th><th>Train (s)</th><th>Suy luận (ms/1k)</th><th>Gói (MB)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:18px;">
+      <div class="card">
+        <div class="card-title"><span>Phân tích Ablation (Đóng góp Tiền xử lý &amp; Đa nguồn BLS/WB)</span></div>
+        <div class="table-wrap">
+          <table id="ablation-table">
+            <thead>
+              <tr><th>Tầng đặc trưng</th><th>Accuracy</th><th>ROC-AUC</th><th>F1 (&gt;50K)</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Kiểm toán Công bằng (Fairness Audit theo Giới tính)</span></div>
+        <div class="table-wrap">
+          <table id="fairness-table">
+            <thead>
+              <tr><th>Nhóm</th><th>Số HS</th><th>Tỷ lệ &gt;50K thực</th><th>Accuracy</th><th>ROC-AUC</th><th>Recall &gt;50K</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px;">
+      <div class="card-title"><span>Hệ thống 6 biểu đồ kiểm chứng Khoa học dữ liệu</span></div>
+      <div class="fig-grid">
+        <div class="fig-card"><img src="/figures/05_benchmark_15_models.png" alt="Lộ trình 15 mô hình" loading="lazy" /><div class="fig-cap">1. Lộ trình 15 mô hình tăng dần độ chính xác &amp; ROC-AUC</div></div>
+        <div class="fig-card"><img src="/figures/06_roc_and_confusion_threshold.png" alt="ROC và Ma trận nhầm lẫn" loading="lazy" /><div class="fig-cap">2. Đường cong ROC (0,9325) &amp; So sánh Ngưỡng 0,50 vs Bayes 0,29</div></div>
+        <div class="fig-card"><img src="/figures/07_lift_and_profit_threshold.png" alt="Lift và Lợi nhuận" loading="lazy" /><div class="fig-cap">3. Biểu đồ Cumulative Gain / Lift 3,04× &amp; Đường cong Lợi nhuận Chiến dịch</div></div>
+        <div class="fig-card"><img src="/figures/08_shap_global_importance.png" alt="TreeSHAP toàn cục" loading="lazy" /><div class="fig-cap">4. Giải thích Toàn cục TreeSHAP — Top 12 Yếu tố quyết định thu nhập &gt;50K</div></div>
+        <div class="fig-card"><img src="/figures/09_error_and_fairness_audit.png" alt="Phân tích lỗi và Công bằng" loading="lazy" /><div class="fig-cap">5. Phân tích lỗi FN/FP theo nhóm tuổi &amp; Kiểm toán công bằng Giới tính</div></div>
+        <div class="fig-card"><img src="/figures/10_ablation_and_calibration.png" alt="Ablation và Calibration" loading="lazy" /><div class="fig-cap">6. Nghiên cứu Ablation (loại fnlwgt + BLS/WB) &amp; Hiệu chuẩn xác suất ECE 0,0145</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: PACKAGING & SLA -->
+  <section id="tab-business" class="tab-panel">
+    <div class="card">
+      <div class="card-title"><span>Cam kết chất lượng (SLA) so với Yêu cầu nghiệp vụ thực tế</span></div>
+      <div class="table-wrap">
+        <table id="sla-table">
+          <thead>
+            <tr><th>Tiêu chí kiểm định</th><th>Ngưỡng yêu cầu</th><th>Kết quả thực tế (XGBoost I 1.1)</th><th>Trạng thái</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px;">
+      <div class="card-title"><span>Kiến trúc đóng gói sản phẩm Production Cloud</span></div>
+      <div class="arch-grid">
+        <div class="arch-card">
+          <h4>1. Gói nhị phân siêu nhẹ (0,16 MB)</h4>
+          <p>Đóng gói đồng bộ XGBoost I 1.1, ColumnTransformer, bảng lương BLS, chỉ số GDP World Bank và ngưỡng lợi nhuận Bayes vào <code>champion_bundle.joblib</code>.</p>
+        </div>
+        <div class="arch-card">
+          <h4>2. Dịch vụ REST API thời gian thực</h4>
+          <p>FastAPI tích hợp OpenAPI Swagger tại <code>/docs</code>, kiểm tra schema Pydantic tự động, tốc độ suy luận kèm Live TreeSHAP dưới 30 ms.</p>
+        </div>
+        <div class="arch-card">
+          <h4>3. Triển khai Cloud 24/7 bằng Docker</h4>
+          <p>Container Debian Slim + <code>xgboost-cpu</code> chạy nhẹ dưới 320 MB RAM trên Render Cloud, hỗ trợ kiểm tra sức khỏe qua <code>/api/health</code>.</p>
+        </div>
+      </div>
+      <div class="code-block">
+# Kiểm thử tự động toàn bộ hệ thống API:<br/>
+python src/test_webapp.py<br/><br/>
+# Đóng gói và chạy qua Docker Container:<br/>
+docker build -t paysense-salary-ai . &amp;&amp; docker run -p 8000:8000 paysense-salary-ai
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>PaySense AI Model Lab — MI4064 Khoa học dữ liệu ứng dụng (Nhóm 01: Ngô Xuân Khoa &amp; Nguyễn Kim Chi)</span>
+    <span>Champion: XGBoost I 1.1 | Holdout 6.508 HS | 0 bản sao trùng lặp</span>
+  </div>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
