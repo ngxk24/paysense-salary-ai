@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Crimson+Pro:wght@600;700&family=Source+Code+Pro:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/portal.css" />
+  <link rel="stylesheet" href="/static/portal.css?v=2.1" />
   <script>
     (function () {
       var saved = localStorage.getItem("paysense_theme_v2");
@@ -269,19 +269,19 @@
           </article>
 
           <!-- COL 3 (4 cols): Illustrative Campaign Extension (Decoupled from t=0.50 Label) -->
-          <article class="advisory-card col-advisory AFFLUENT" id="adv-banner">
+          <article class="decision-card col-decision AFFLUENT" id="decision-panel">
             <div>
-              <div class="adv-eyebrow">Ứng dụng minh họa · Lựa chọn khách hàng tiếp cận</div>
-              <div class="adv-top">
-                <span class="adv-decision-pill YES" id="adv-selected-pill">Chọn tiếp cận: Có</span>
-                <span class="adv-pill" id="adv-tier-code" title="Nhóm hành động minh họa, không phải 4 lớp thu nhập">AFFLUENT</span>
+              <div class="dec-eyebrow">Ứng dụng minh họa · Lựa chọn khách hàng tiếp cận</div>
+              <div class="dec-top">
+                <span class="dec-decision-pill YES" id="dec-selected-pill">Chọn tiếp cận: Có</span>
+                <span class="dec-pill" id="dec-tier-code" title="Nhóm hành động minh họa, không phải 4 lớp thu nhập">AFFLUENT</span>
               </div>
-              <h2 class="adv-title" id="adv-title">Đang tính quyết định chiến dịch minh họa...</h2>
-              <p class="adv-desc" id="adv-desc"></p>
+              <h2 class="dec-title" id="dec-title">Đang tính quyết định chiến dịch minh họa...</h2>
+              <p class="dec-desc" id="dec-desc"></p>
             </div>
 
-            <div class="adv-controls">
-              <div class="mode-box adv-mode-box no-print">
+            <div class="dec-controls">
+              <div class="mode-box dec-mode-box no-print">
                 <div class="mode-copy">
                   <strong>Ngưỡng chiến dịch Bayes (29,17%)</strong>
                   <span>Chỉ đổi quyết định chọn tiếp cận &amp; nhóm hành động; giữ nguyên p, SHAP và nhãn chuẩn t=0,50</span>
@@ -292,26 +292,26 @@
                 </label>
               </div>
 
-              <div class="adv-kpis tabular">
-                <div class="adv-kv">
+              <div class="dec-kpis tabular">
+                <div class="dec-kv">
                   <span>Ngưỡng chiến dịch</span>
-                  <strong id="adv-thresh">50,00% (Chuẩn)</strong>
+                  <strong id="dec-thresh">50,00% (Chuẩn)</strong>
                 </div>
-                <div class="adv-kv">
+                <div class="dec-kv">
                   <span>Lợi ích kỳ vọng nếu tiếp cận</span>
-                  <strong id="adv-roi-val">--</strong>
+                  <strong id="dec-roi-val">--</strong>
                 </div>
-                <div class="adv-kv">
+                <div class="dec-kv">
                   <span>Kênh gợi ý</span>
-                  <strong id="adv-channel">--</strong>
+                  <strong id="dec-channel">--</strong>
                 </div>
-                <div class="adv-kv">
+                <div class="dec-kv">
                   <span>Tham chiếu nghề</span>
-                  <strong id="adv-bls">--</strong>
+                  <strong id="dec-bls">--</strong>
                 </div>
               </div>
 
-              <p class="adv-assumption-note">
+              <p class="dec-assumption-note">
                 Giả định mô phỏng: lợi ích trước chi phí kỳ vọng điều kiện Y=1 (&gt;50K) là $120, điều kiện Y=0 là $0, chi phí tiếp cận $35/hồ sơ (p × $120 − $35).
                 AFFLUENT/TARGET/NURTURE/MASS là nhóm hành động minh họa, không phải 4 lớp thu nhập và không phải xác suất mua hàng hay lợi nhuận thực đo.
               </p>
@@ -844,6 +844,6 @@
   </div>
 </div>
 
-<script src="/static/portal.js"></script>
+<script src="/static/portal.js?v=2.1"></script>
 </body>
 </html>

@@ -419,28 +419,28 @@ function renderOverview(p, res) {
   // Col 3: Illustrative Campaign Extension (changes independently when toggling Bayes!)
   const ct = res.campaign_tier;
   const ci = res.career_indicators;
-  const adv = document.getElementById("adv-banner");
-  adv.className = `advisory-card col-advisory ${ct.tier_code}`;
+  const decPanel = document.getElementById("decision-panel");
+  decPanel.className = `decision-card col-decision ${ct.tier_code}`;
 
-  const selPill = document.getElementById("adv-selected-pill");
-  selPill.className = `adv-decision-pill ${cd.selected ? "YES" : "NO"}`;
+  const selPill = document.getElementById("dec-selected-pill");
+  selPill.className = `dec-decision-pill ${cd.selected ? "YES" : "NO"}`;
   selPill.textContent = cd.selected ? "Chọn tiếp cận: Có" : "Chọn tiếp cận: Không";
 
-  document.getElementById("adv-tier-code").textContent = ct.tier_code;
-  document.getElementById("adv-title").textContent = cd.selected
+  document.getElementById("dec-tier-code").textContent = ct.tier_code;
+  document.getElementById("dec-title").textContent = cd.selected
     ? `Được chọn tiếp cận (${ct.tier_code})`
     : `Không chọn tiếp cận ở ngưỡng này (${ct.tier_code})`;
-  document.getElementById("adv-desc").textContent = ct.tier_action;
+  document.getElementById("dec-desc").textContent = ct.tier_action;
 
   const cThreshPct = (cd.threshold * 100).toFixed(2).replace(".", ",");
-  document.getElementById("adv-thresh").textContent =
+  document.getElementById("dec-thresh").textContent =
     cd.mode === "bayes" ? `${cThreshPct}% (Bayes)` : `${cThreshPct}% (Chuẩn)`;
-  document.getElementById("adv-roi-val").textContent =
+  document.getElementById("dec-roi-val").textContent =
     `${fmtMoney(cd.expected_profit_if_contacted_usd, true, 2)} / KH`;
-  document.getElementById("adv-channel").textContent = ct.recommended_channel;
+  document.getElementById("dec-channel").textContent = ct.recommended_channel;
   const occMed = ci.occ_ref_median_usd ?? ci.bls_median_usd;
   const occRatio = ci.occ_ref_ratio_50k ?? ci.bls_ratio_50k;
-  document.getElementById("adv-bls").textContent = `${fmtMoney(occMed)} (${occRatio}×)`;
+  document.getElementById("dec-bls").textContent = `${fmtMoney(occMed)} (${occRatio}×)`;
 
   // Col 2: Live TreeSHAP split (invariant to Bayes toggle)
   renderShapSplit(res.shap_top_factors || []);
