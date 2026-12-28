@@ -84,13 +84,7 @@
       "a_only_right": 64,
       "b_only_right": 55,
       "net_gain": 9,
-      "p_value": 0.46348817662276387
-    },
-    "I_1_1_vs_H_1_0_HistGB": {
-      "champ_only_correct": 55,
-      "other_only_correct": 57,
-      "net_gain": -2,
-      "p_value": 0.924775,
+      "p_value": 0.463488,
       "significant_005": false
     }
   },
@@ -4257,17 +4251,17 @@
   "cv_5fold_candidates": {
     "C 1.1": {
       "model_name": "Logistic Regression + Tương tác & BLS/WB",
-      "acc_mean": 0.8572,
-      "acc_std": 0.0025,
-      "auc_mean": 0.9136,
+      "acc_mean": 0.8571,
+      "acc_std": 0.0024,
+      "auc_mean": 0.9137,
       "auc_std": 0.0013
     },
     "F 1.0": {
       "model_name": "Deep Neural Network MLP (128-64-32, ReLU)",
-      "acc_mean": 0.854,
-      "acc_std": 0.0061,
-      "auc_mean": 0.9108,
-      "auc_std": 0.0049
+      "acc_mean": 0.8554,
+      "acc_std": 0.0049,
+      "auc_mean": 0.9118,
+      "auc_std": 0.0031
     },
     "G 1.1": {
       "model_name": "Random Forest Tuned (220 cây, depth=18)",
@@ -4278,10 +4272,10 @@
     },
     "H 1.0": {
       "model_name": "HistGradientBoosting (Native Boosting)",
-      "acc_mean": 0.8698,
-      "acc_std": 0.0047,
-      "auc_mean": 0.9258,
-      "auc_std": 0.0036
+      "acc_mean": 0.8702,
+      "acc_std": 0.0046,
+      "auc_mean": 0.9254,
+      "auc_std": 0.0038
     },
     "I 1.1": {
       "model_name": "XGBoost Tuned + Multi-Source FE (Champion)",
