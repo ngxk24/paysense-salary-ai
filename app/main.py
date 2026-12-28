@@ -120,7 +120,7 @@ def determine_campaign_tier(prob_high: float, profit_optimal: bool) -> dict[str,
         return {
             "tier_code": "AFFLUENT",
             "tier_title": "Nhóm Ưu tiên Cao — Tư vấn Tài sản 1-1 (Affluent)",
-            "tier_action": "Phân bổ Chuyên viên Wealth Advisor liên hệ trực tiếp, chào gói Quản lý Tài sản / Bảo hiểm Cao cấp.",
+            "tier_action": "Xác suất >50K rất cao; phân bổ Chuyên viên Wealth Advisor liên hệ trực tiếp (lợi nhuận mô phỏng kỳ vọng dương theo giả định biên $120 / chi phí $35).",
             "expected_profit_usd": expected_roi_usd,
             "threshold_used": threshold,
             "recommended_channel": "Tư vấn Chuyên viên 1-1",
@@ -130,17 +130,30 @@ def determine_campaign_tier(prob_high: float, profit_optimal: bool) -> dict[str,
         return {
             "tier_code": "TARGET",
             "tier_title": "Nhóm Đạt ngưỡng Chiến dịch — Chăm sóc Mục tiêu",
-            "tier_action": "Nằm trong vùng có lợi nhuận ròng dương; triển khai ưu đãi bán chéo đa kênh & gọi xác nhận nhu cầu.",
+            "tier_action": "Vượt ngưỡng quyết định đang chọn với lợi nhuận mô phỏng kỳ vọng dương; triển khai ưu đãi bán chéo đa kênh & gọi xác nhận nhu cầu.",
             "expected_profit_usd": expected_roi_usd,
             "threshold_used": threshold,
             "recommended_channel": "Telesales Ưu tiên + Email cá nhân hóa",
             "product_package": "Gói Tích lũy Linh hoạt & Thẻ Ưu đãi",
         }
+    if prob_high >= BAYES_OPT_THRESH and not profit_optimal:
+        return {
+            "tier_code": "NURTURE",
+            "tier_title": "Vùng Ranh giới — Vượt hòa vốn Bayes, dưới ngưỡng chặt 50%",
+            "tier_action": (
+                f"Xác suất đã vượt điểm hòa vốn Bayes (29,2%) với lãi mô phỏng kỳ vọng +${expected_roi_usd:.1f}/KH, "
+                "nhưng chưa đạt ngưỡng chặt 50% đang chọn. Bật công tắc Bayes (t*=0,29) để mở rộng tiếp cận nhóm TARGET."
+            ),
+            "expected_profit_usd": expected_roi_usd,
+            "threshold_used": threshold,
+            "recommended_channel": "Cân nhắc bật Bayes t*=0,29 / Digital",
+            "product_package": "Gói Tích lũy & Nuôi dưỡng Tiềm năng",
+        }
     if prob_high >= 0.18:
         return {
             "tier_code": "NURTURE",
             "tier_title": "Nhóm Tiềm năng Trung gian — Nuôi dưỡng Tự động",
-            "tier_action": "Chưa đạt ngưỡng gọi 1-1 có lãi; gửi nội dung giáo dục tài chính tự động qua App/Email chi phí thấp.",
+            "tier_action": "Chưa đạt điểm hòa vốn Bayes (29,2%) để gọi tư vấn 1-1; ưu tiên nuôi dưỡng tự động qua App/Email chi phí thấp.",
             "expected_profit_usd": expected_roi_usd,
             "threshold_used": threshold,
             "recommended_channel": "Digital Marketing Tự động (Chi phí thấp)",
@@ -149,7 +162,7 @@ def determine_campaign_tier(prob_high: float, profit_optimal: bool) -> dict[str,
     return {
         "tier_code": "MASS",
         "tier_title": "Nhóm Phổ thông — Không chi ngân sách tư vấn 1-1",
-        "tier_action": "Phục vụ bằng sản phẩm bán lẻ phổ thông tự phục vụ trên ứng dụng để bảo toàn ngân sách tiếp thị.",
+        "tier_action": "Xác suất >50K rất thấp; phục vụ bằng sản phẩm bán lẻ tự phục vụ trên ứng dụng để bảo toàn ngân sách tiếp thị.",
         "expected_profit_usd": expected_roi_usd,
         "threshold_used": threshold,
         "recommended_channel": "Tự phục vụ trên Ứng dụng số",
@@ -160,17 +173,17 @@ def determine_campaign_tier(prob_high: float, profit_optimal: bool) -> dict[str,
 def build_recommendations(inp: SalaryProfileInput, prob_high: float) -> list[str]:
     recs: list[str] = []
     if inp.education_num < 13:
-        recs.append("Nâng bậc học vấn lên Đại học hoặc chứng chỉ chuyên môn cao giúp tỷ lệ vượt mốc $50K tăng trung bình gần 3 lần.")
+        recs.append("Ghi nhận từ mẫu Census: nhóm có bậc học Đại học trở lên (mã ≥ 13) có tỷ lệ >50K cao gấp ~3 lần nhóm dưới Đại học (tương quan quan sát, không hàm ý nhân quả cho từng cá nhân).")
     if inp.occupation not in ("Exec-managerial", "Prof-specialty", "Tech-support", "Protective-serv"):
-        recs.append(f"Chuyển dịch dần từ nhóm nghề {inp.occupation} sang nhóm chuyên môn sâu hoặc quản lý có chuẩn lương BLS cao hơn ngưỡng $50K.")
+        recs.append(f"Nhóm nghề hiện tại ({inp.occupation}) có chỉ số lương tham chiếu BLS thấp hơn nhóm chuyên môn sâu/quản lý; có thể thử kịch bản nghề nghiệp ở tab Mô phỏng.")
     if inp.hours_per_week < 40:
-        recs.append(f"Cường độ làm việc hiện tại ({inp.hours_per_week}h/tuần) ở mức bán thời gian; chuyển sang toàn thời gian 40–45h/tuần cải thiện rõ rệt khả năng tăng thu nhập.")
+        recs.append(f"Trong tập mẫu Census, nhóm làm việc toàn thời gian (40–45h/tuần) có tỷ lệ quan sát >50K cao hơn đáng kể nhóm bán thời gian ({inp.hours_per_week}h/tuần).")
     if inp.capital_gain == 0:
-        recs.append("Đa dạng hóa nguồn thu nhập đầu tư (chứng chỉ quỹ, cổ phiếu, tài sản sinh lời) — nhóm có lãi đầu tư đạt tỷ lệ >50K cao gấp 3 lần.")
+        recs.append("Trong mẫu dữ liệu, nhóm có phát sinh lãi đầu tư (Capital Gain > 0) gắn liền với tỷ lệ quan sát >50K cao gấp ~3 lần (tín hiệu tương quan mạnh của mô hình).")
     if prob_high >= 0.60:
-        recs.append("Hồ sơ có xác suất vượt $50K rất cao — ưu tiên mời gói Tư vấn Quản lý Tài sản & tối ưu thuế đầu tư 1-1.")
+        recs.append("Hồ sơ có xác suất dự báo vượt $50K rất cao — ưu tiên phân bổ chuyên viên Wealth Advisor thẩm định nhu cầu thực tế trước khi chào gói sản phẩm.")
     if not recs:
-        recs.append("Hồ sơ cân bằng tốt ở nhiều trụ cột nghề nghiệp; duy trì ổn định công việc và tích lũy tài sản định kỳ.")
+        recs.append("Hồ sơ cân bằng ở nhiều trụ cột quan sát; kết hợp thêm trao đổi nhu cầu thực tế của chuyên viên trước khi tư vấn sản phẩm.")
     return recs[:4]
 
 
@@ -224,9 +237,9 @@ def serve_lab() -> FileResponse:
 def favicon() -> Response:
     svg = (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
-        '<rect width="64" height="64" rx="14" fill="#1E1B4B"/>'
-        '<path d="M16 44L26 26L36 34L48 18" fill="none" stroke="#F59E0B" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>'
-        '<circle cx="48" cy="18" r="4.5" fill="#FFFFFF"/>'
+        '<rect width="64" height="64" rx="14" fill="#0F4C3A"/>'
+        '<path d="M16 44L26 26L36 34L48 18" fill="none" stroke="#B58328" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<circle cx="48" cy="18" r="4.5" fill="#99D3BA"/>'
         "</svg>"
     )
     return Response(content=svg, media_type="image/svg+xml")

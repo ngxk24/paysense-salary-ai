@@ -50,14 +50,10 @@
     "top25_precision_pct": 73.1
   },
   "cv_5fold_summary": {
-    "accuracy_mean": 0.8706,
-    "accuracy_std": 0.0048,
-    "f1_mean": 0.7068,
-    "f1_std": 0.0128,
-    "auc_mean": 0.9259,
-    "auc_std": 0.0038,
-    "pr_auc_mean": 0.8224,
-    "pr_auc_std": 0.0082
+    "accuracy_mean": 0.8707,
+    "accuracy_std": 0.0035,
+    "auc_mean": 0.926,
+    "auc_std": 0.0037
   },
   "mcnemar_tests": {
     "I 1.1_vs_C 1.1": {
@@ -89,31 +85,46 @@
       "b_only_right": 55,
       "net_gain": 9,
       "p_value": 0.46348817662276387
+    },
+    "I_1_1_vs_H_1_0_HistGB": {
+      "champ_only_correct": 55,
+      "other_only_correct": 57,
+      "net_gain": -2,
+      "p_value": 0.924775,
+      "significant_005": false
     }
   },
   "ablation_study": [
     {
-      "Stage": "1. 5 biến số gốc + fnlwgt nhiễu",
-      "Accuracy": 0.8505,
-      "ROC_AUC": 0.881,
-      "F1_50K": 0.6091
-    },
-    {
-      "Stage": "2. 11 biến sạch cơ bản (đã loại fnlwgt)",
+      "Stage": "1. 12 biến gốc + fnlwgt (cùng XGB 280 cây)",
+      "Num_Features": 13,
       "Accuracy": 0.8775,
-      "ROC_AUC": 0.932,
-      "F1_50K": 0.7245
-    },
-    {
-      "Stage": "3. + Đặc trưng Đầu tư & Tương tác nghề",
-      "Accuracy": 0.8775,
-      "ROC_AUC": 0.9312,
-      "F1_50K": 0.7245
-    },
-    {
-      "Stage": "4. + Đa nguồn BLS & World Bank (Full 40 FE)",
-      "Accuracy": 0.8783,
       "ROC_AUC": 0.9322,
+      "AP_PR_AUC": 0.8415,
+      "F1_50K": 0.7251
+    },
+    {
+      "Stage": "2. 12 biến gốc sạch (chỉ bỏ fnlwgt)",
+      "Num_Features": 12,
+      "Accuracy": 0.8805,
+      "ROC_AUC": 0.9326,
+      "AP_PR_AUC": 0.8422,
+      "F1_50K": 0.731
+    },
+    {
+      "Stage": "3. + Biến tương tác & đầu tư nội sinh (33 biến)",
+      "Num_Features": 33,
+      "Accuracy": 0.8763,
+      "ROC_AUC": 0.9314,
+      "AP_PR_AUC": 0.8387,
+      "F1_50K": 0.7223
+    },
+    {
+      "Stage": "4. + Chỉ số BLS & World Bank (Full 40 biến = I 1.1)",
+      "Num_Features": 40,
+      "Accuracy": 0.8777,
+      "ROC_AUC": 0.9324,
+      "AP_PR_AUC": 0.8406,
       "F1_50K": 0.7278
     }
   ],
@@ -519,8 +530,8 @@
     {
       "STT": 12,
       "Version": "G 1.0",
-      "Model_Name": "Extra Trees Bagging (180 cây, depth=18)",
-      "Family": "Bagging Ensemble",
+      "Model_Name": "Extremely Randomized Trees (ExtraTrees) (180 cây, depth=18)",
+      "Family": "Random Forest / ExtraTrees",
       "Inheritance_Details": "Học kết hợp Bagging tách ngưỡng ngẫu nhiên (180 cây, min_samples_leaf=3) trên Full FE.",
       "Accuracy": 0.8668,
       "Precision_50K": 0.7698,
@@ -540,7 +551,7 @@
       "STT": 13,
       "Version": "G 1.1",
       "Model_Name": "Random Forest Tuned (220 cây, depth=18)",
-      "Family": "Bagging Ensemble",
+      "Family": "Random Forest / ExtraTrees",
       "Inheritance_Details": "Kế thừa G 1.0: Random Forest 220 cây, max_depth=18, min_samples_leaf=3, max_features='sqrt'.",
       "Accuracy": 0.872,
       "Precision_50K": 0.7799,
@@ -4242,5 +4253,101 @@
         "native_country": "United-States"
       }
     }
-  ]
+  ],
+  "cv_5fold_candidates": {
+    "C 1.1": {
+      "model_name": "Logistic Regression + Tương tác & BLS/WB",
+      "acc_mean": 0.8572,
+      "acc_std": 0.0025,
+      "auc_mean": 0.9136,
+      "auc_std": 0.0013
+    },
+    "F 1.0": {
+      "model_name": "Deep Neural Network MLP (128-64-32, ReLU)",
+      "acc_mean": 0.854,
+      "acc_std": 0.0061,
+      "auc_mean": 0.9108,
+      "auc_std": 0.0049
+    },
+    "G 1.1": {
+      "model_name": "Random Forest Tuned (220 cây, depth=18)",
+      "acc_mean": 0.8635,
+      "acc_std": 0.0042,
+      "auc_mean": 0.9163,
+      "auc_std": 0.0035
+    },
+    "H 1.0": {
+      "model_name": "HistGradientBoosting (Native Boosting)",
+      "acc_mean": 0.8698,
+      "acc_std": 0.0047,
+      "auc_mean": 0.9258,
+      "auc_std": 0.0036
+    },
+    "I 1.1": {
+      "model_name": "XGBoost Tuned + Multi-Source FE (Champion)",
+      "acc_mean": 0.8707,
+      "acc_std": 0.0035,
+      "auc_mean": 0.926,
+      "auc_std": 0.0037
+    }
+  },
+  "error_analysis_by_age": [
+    {
+      "age_group": "17–29t",
+      "count": 1923,
+      "TP": 44,
+      "FP": 14,
+      "FN": 57,
+      "TN": 1808,
+      "FNR": 0.5644,
+      "FPR": 0.0077,
+      "fn_share_of_group": 0.0296,
+      "fp_share_of_group": 0.0073
+    },
+    {
+      "age_group": "30–44t",
+      "count": 2490,
+      "TP": 491,
+      "FP": 130,
+      "FN": 251,
+      "TN": 1618,
+      "FNR": 0.3383,
+      "FPR": 0.0744,
+      "fn_share_of_group": 0.1008,
+      "fp_share_of_group": 0.0522
+    },
+    {
+      "age_group": "45–59t",
+      "count": 1563,
+      "TP": 430,
+      "FP": 111,
+      "FN": 160,
+      "TN": 862,
+      "FNR": 0.2712,
+      "FPR": 0.1141,
+      "fn_share_of_group": 0.1024,
+      "fp_share_of_group": 0.071
+    },
+    {
+      "age_group": "60+t",
+      "count": 532,
+      "TP": 93,
+      "FP": 27,
+      "FN": 42,
+      "TN": 370,
+      "FNR": 0.3111,
+      "FPR": 0.068,
+      "fn_share_of_group": 0.0789,
+      "fp_share_of_group": 0.0508
+    }
+  ],
+  "empirical_audit": {
+    "conflict_groups": 604,
+    "conflict_rows": 2120,
+    "min_deterministic_errors": 768,
+    "empirical_sample_ceiling_pct": 97.6396,
+    "train_test_overlap_unique_vectors": 916,
+    "train_test_overlap_test_rows": 1124,
+    "note": "604 feature-identical groups yield minimum 768 errors (97.64% observed-sample ceiling), reflecting unobserved salary drivers (company, role title, state cost of living) rather than an 88% hard ceiling."
+  }
 }

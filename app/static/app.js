@@ -247,13 +247,13 @@ function renderBenchmarkAndSLA() {
 
   if (champ) {
     const sla = [
-      ["Độ chính xác phân lớp trên Holdout (Accuracy)", ">= 85,00%", `${(champ.Accuracy * 100).toFixed(2)}% (5-Fold CV: ${(cv.accuracy_mean * 100).toFixed(2)}%)`, true],
-      ["Năng lực phân biệt tổng quát (ROC-AUC)", ">= 0,9000", `${champ.ROC_AUC.toFixed(4)} (5-Fold CV: ${cv.auc_mean})`, true],
-      ["Hiệu quả nhận diện nhóm >50K (PR-AUC & F1)", "PR-AUC >= 0,80", `PR-AUC ${champ.PR_AUC.toFixed(4)} | F1(0,50) ${champ.F1_50K.toFixed(4)} | Max-F1 ${th.best_f1_value}`, true],
-      ["Hiệu quả kinh doanh (Lợi nhuận Bayes vs Đại trà)", "> $10.000 / 1k", `+$${th.bayes_opt_profit_per_1k.toLocaleString()} / 1k (đại trà lỗ -$${Math.abs(th.mass_marketing_profit_per_1k).toLocaleString()})`, true],
+      ["Độ chính xác phân lớp trên Holdout (Accuracy)", ">= 85,00%", `${(champ.Accuracy * 100).toFixed(2)}% (5-Fold CV: ${(cv.accuracy_mean * 100).toFixed(2)}% ± ${(cv.accuracy_std * 100).toFixed(2)}%)`, true],
+      ["Năng lực phân biệt tổng quát (ROC-AUC)", ">= 0,9000", `${champ.ROC_AUC.toFixed(4)} (5-Fold CV: ${cv.auc_mean} ± ${cv.auc_std})`, true],
+      ["Hiệu quả nhận diện nhóm >50K (AP / F1)", "AP >= 0,80", `AP (PR-AUC) ${champ.PR_AUC.toFixed(4)} | F1(0,50) ${champ.F1_50K.toFixed(4)} | Max-F1 hậu nghiệm ${th.best_f1_value}`, true],
+      ["Lợi nhuận mô phỏng Bayes (giả định $120 / $35)", "> $10.000 / 1k", `+$${th.bayes_opt_profit_per_1k.toLocaleString()} / 1k (đại trà mô phỏng -$${Math.abs(th.mass_marketing_profit_per_1k).toLocaleString()})`, true],
       ["Độ hiệu chuẩn xác suất (Calibration ECE)", "< 0,0300", `ECE = ${METADATA.calibration.ece} | Brier = ${champ.Brier_Score}`, true],
-      ["Tốc độ suy luận & Dung lượng đóng gói", "< 50 ms & < 2 MB", `${champ.Infer_ms_per_sample} ms/HS (kèm SHAP ~20 ms) | Gói ${champ.Model_Size_MB} MB`, true],
-      ["Giải thích minh bạch & Công bằng", "SHAP + Fairness", "Top-8 Live TreeSHAP + Kiểm toán công bằng Nam/Nữ (AUC > 0,91)", true],
+      ["Độ trễ API đơn (+TreeSHAP) & Dung lượng gói", "< 100 ms local & < 2 MB", `API đơn + SHAP ~32–50 ms local (~160 ms Cloud) | Gói ${champ.Model_Size_MB} MB`, true],
+      ["Giải thích cục bộ & Kiểm tra theo Giới tính", "TreeSHAP + Báo cáo nhóm", "Top-8 Live TreeSHAP (log-odds) + Kiểm tra Nam/Nữ (AUC > 0,91; chênh Recall 5,35 điểm % — cần theo dõi)", false],
     ];
     document.querySelector("#sla-table tbody").innerHTML = sla.map(([n, req, v, ok]) => `
       <tr><td><strong>${n}</strong></td><td>${req}</td><td>${v}</td><td><span class="pill OK">${ok ? "ĐẠT CHUẨN" : "THEO DÕI"}</span></td></tr>`

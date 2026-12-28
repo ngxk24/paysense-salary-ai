@@ -1,13 +1,21 @@
 """
-Multi-Source Data Cleaning & Leak-Free Feature Engineering Pipeline
+Multi-Source Data Cleaning & Feature Engineering Pipeline
 Project: Nhóm 01 (Ngô Xuân Khoa — 20232893 & Nguyễn Kim Chi — 20232764)
 Topic 02: Salary Prediction Classification (>50K vs <=50K USD/year)
 Course: MI4064 — Khoa học dữ liệu ứng dụng (GVHD: TS. Trần Ngọc Thăng)
 
-Integrates 3 real data sources:
-  1. Kaggle Census Income Dataset (32,561 records, 15 columns)
-  2. US Bureau of Labor Statistics (BLS OES) Occupation Wage Index (14 occupation groups)
-  3. World Bank Country Income Tier & GDP-per-Capita Index (41 countries)
+Data Sources & Provenance Notes:
+  1. Primary labeled dataset: Kaggle Salary Prediction / UCI Adult Census 1994
+     (https://www.kaggle.com/datasets/ayessa/salary-prediction-classification;
+      original UCI repository: https://archive.ics.uci.edu/dataset/2/adult) — 32,561 rows, 15 cols.
+  2. External reference table 1 (US BLS OEWS May 2023 occupational group median wage benchmarks,
+     https://www.bls.gov/oes/): static lookup index mapped heuristically onto the 14 Census 1994
+     occupation codes to provide a relative occupational wage scale. Caveat: reflects modern
+     US occupational wage ranking rather than 1994 historical dollars.
+  3. External reference table 2 (World Bank WDI GDP per capita PPP relative index,
+     https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD): static lookup index normalized
+     relative to United-States = 1.00 across 41 native-country labels. Caveat: macro proxy with
+     a time-gap relative to the 1994 Census survey.
 
 Shared identically across training, validation, and FastAPI real-time/batch inference.
 """
@@ -18,6 +26,28 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
+
+DATA_SOURCE_PROVENANCE: dict[str, dict[str, str]] = {
+    "primary_census": {
+        "name": "Kaggle Salary Prediction / UCI Adult (US Census 1994)",
+        "url": "https://archive.ics.uci.edu/dataset/2/adult",
+        "kaggle_url": "https://www.kaggle.com/datasets/ayessa/salary-prediction-classification",
+        "year": "1994",
+        "note": "Nhãn nhị phân >50K vs <=50K USD/năm (32.561 bản ghi gốc, 32.537 sau khử 24 bản sao trùng).",
+    },
+    "bls_oews_ref": {
+        "name": "US Bureau of Labor Statistics — OEWS Occupational Wage Reference Index",
+        "url": "https://www.bls.gov/oes/",
+        "year": "May 2023 (reference benchmark)",
+        "note": "Bảng hằng số tham chiếu ngoại sinh ánh xạ ước lượng sang 14 nhóm nghề Census 1994 để xếp hạng mặt bằng thu nhập tương đối; có độ lệch thời điểm so với năm 1994.",
+    },
+    "world_bank_ref": {
+        "name": "World Bank WDI — Relative GDP per Capita (PPP) Reference Index",
+        "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD",
+        "year": "2023 (reference benchmark, US = 1.00)",
+        "note": "Chỉ số tham chiếu ngoại sinh chuẩn hóa theo 41 quốc gia gốc (US = 1,00); dùng làm biến vĩ mô bổ trợ, có độ lệch thời điểm so với khảo sát 1994.",
+    },
+}
 
 # Source 2: US BLS Occupational Wage Index (median annual salary benchmark in USD & ratio to $50K)
 BLS_OCCUPATION_BENCHMARK: dict[str, dict[str, float]] = {
@@ -277,7 +307,7 @@ def engineer_salary_features(df: pd.DataFrame) -> pd.DataFrame:
 
 FEATURE_LABELS_VI: dict[str, str] = {
     "age": "Độ tuổi (Age)",
-    "education_num": "Số năm / Bậc học vấn (1–16)",
+    "education_num": "Mã bậc học vấn thứ tự (1–16)",
     "hours_per_week": "Số giờ làm việc / tuần",
     "capital_gain": "Lãi đầu tư tài sản (Capital Gain)",
     "capital_loss": "Lỗ đầu tư tài sản (Capital Loss)",
@@ -288,32 +318,32 @@ FEATURE_LABELS_VI: dict[str, str] = {
     "has_capital_loss": "Có phát sinh lỗ đầu tư",
     "has_any_investment": "Có hoạt động đầu tư tài chính",
     "is_capgain_capped_99999": "Lãi đầu tư chạm trần $99.999",
-    "est_work_experience": "Số năm kinh nghiệm ước tính",
+    "est_work_experience": "Kinh nghiệm ước tính (proxy: age − edu_num − 6)",
     "age_sq_scaled": "Tuổi bình phương (độ cong sự nghiệp)",
-    "edu_x_hours": "Tương tác Học vấn × Giờ làm",
-    "age_x_edu": "Tương tác Tuổi × Học vấn",
-    "exp_x_edu": "Tương tác Kinh nghiệm × Học vấn",
+    "edu_x_hours": "Tương tác Bậc học × Giờ làm",
+    "age_x_edu": "Tương tác Tuổi × Bậc học",
+    "exp_x_edu": "Tương tác Proxy kinh nghiệm × Bậc học",
     "is_overtime": "Làm thêm giờ (> 40h/tuần)",
     "is_parttime": "Làm bán thời gian (< 35h/tuần)",
     "is_peak_earning_age": "Giai đoạn đỉnh cao thu nhập (35–58t)",
-    "is_college_plus": "Tốt nghiệp Đại học trở lên",
-    "is_postgrad": "Trình độ Sau Đại học (ThS/TS)",
+    "is_college_plus": "Tốt nghiệp Đại học trở lên (mã ≥ 13)",
+    "is_postgrad": "Trình độ Sau Đại học (mã ≥ 14)",
     "is_married_civ": "Đã kết hôn (Married-civ-spouse)",
-    "married_x_edu": "Tương tác Kết hôn × Học vấn",
+    "married_x_edu": "Tương tác Kết hôn × Bậc học",
     "married_x_age": "Tương tác Kết hôn × Độ tuổi",
     "has_missing_work_info": "Thiếu thông tin nghề/khu vực ('?')",
-    "bls_occ_wage_ratio_50k": "Chuẩn lương ngành BLS / $50K",
-    "bls_occ_skill_tier": "Bậc kỹ năng nghề nghiệp (BLS)",
-    "bls_wage_x_hours": "Chuẩn lương BLS × Cường độ giờ làm",
-    "bls_wage_x_edu": "Chuẩn lương BLS × Trình độ học vấn",
-    "wb_gdp_index": "Chỉ số GDP quốc gia (World Bank)",
+    "bls_occ_wage_ratio_50k": "Chỉ số lương tham chiếu BLS / $50K",
+    "bls_occ_skill_tier": "Bậc kỹ năng nghề tham chiếu (BLS)",
+    "bls_wage_x_hours": "Chỉ số BLS × Cường độ giờ làm",
+    "bls_wage_x_edu": "Chỉ số BLS × Mã bậc học vấn",
+    "wb_gdp_index": "Chỉ số GDP tham chiếu (World Bank)",
     "is_us_native": "Sinh tại Hoa Kỳ",
-    "wb_country_tier": "Nhóm thu nhập quốc gia (World Bank)",
+    "wb_country_tier": "Nhóm thu nhập quốc gia tham chiếu (WB)",
     "workclass": "Khu vực làm việc (Workclass)",
     "marital_status": "Tình trạng hôn nhân",
     "occupation": "Nhóm nghề nghiệp (Occupation)",
     "relationship": "Vai trò trong hộ gia đình",
-    "race": "Chủng tộc (Nhân khẩu học)",
-    "sex": "Giới tính",
+    "race": "Chủng tộc (Thuộc tính nhạy cảm)",
+    "sex": "Giới tính (Thuộc tính nhạy cảm)",
     "education_group": "Nhóm trình độ học vấn",
 }

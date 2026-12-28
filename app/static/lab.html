@@ -90,8 +90,8 @@
     <main class="shell">
       <div class="page-head">
         <div>
-          <h1>Phòng Thí nghiệm AI — So sánh 15 Mô hình Phân lớp</h1>
-          <p>Đánh giá độc lập trên 6.508 hồ sơ Holdout (0 bản sao trùng lặp) · 5-Fold Stratified CV · Kiểm định McNemar · Kiểm toán Công bằng.</p>
+          <h1>Phòng Thí nghiệm AI — Bảng xếp hạng 15 Phiên bản Mô hình</h1>
+          <p>Đánh giá trên 6.508 hồ sơ Holdout (đã khử 24 bản sao thô) · 5-Fold Stratified CV 5 ứng viên · McNemar · Ablation 1 yếu tố · Kiểm tra sai số theo Giới tính.</p>
         </div>
         <div class="head-badges">
           <span class="badge-pill high" id="hdr-model">Champion: I 1.1 XGBoost</span>
@@ -105,22 +105,22 @@
         <article class="hero-kpi">
           <span class="hero-kpi-lbl">Accuracy Holdout</span>
           <div class="hero-kpi-val">87,83%</div>
-          <span class="hero-kpi-sub">N = 6.508 · 0 rò rỉ trùng lặp</span>
+          <span class="hero-kpi-sub">N = 6.508 · 5-Fold CV 87,07% ± 0,35%</span>
         </article>
         <article class="hero-kpi">
-          <span class="hero-kpi-lbl">ROC-AUC</span>
+          <span class="hero-kpi-lbl">ROC-AUC / AP</span>
           <div class="hero-kpi-val">0,9325</div>
-          <span class="hero-kpi-sub">5-Fold CV 0,9259 ± 0,0038</span>
+          <span class="hero-kpi-sub">AP (PR-AUC) 0,8403 · CV AUC 0,9260</span>
         </article>
         <article class="hero-kpi">
-          <span class="hero-kpi-lbl">Lãi Bayes / 1.000 KH</span>
+          <span class="hero-kpi-lbl">Lãi mô phỏng Bayes / 1k</span>
           <div class="hero-kpi-val good">+$13.323</div>
           <span class="hero-kpi-sub">Lift@25% = 3,04× · Đại trà -$6.088</span>
         </article>
         <article class="hero-kpi">
           <span class="hero-kpi-lbl">Gói XGBoost I 1.1</span>
           <div class="hero-kpi-val gold">0,16 MB</div>
-          <span class="hero-kpi-sub">Nhẹ hơn 59× Random Forest (9,49 MB)</span>
+          <span class="hero-kpi-sub">Nhẹ hơn 59× RF · Hỗ trợ exact TreeSHAP</span>
         </article>
       </section>
 
@@ -128,7 +128,7 @@
       <section id="tab-benchmark" class="tab-panel active">
         <div class="card">
           <div class="card-title">
-            <span>Bảng xếp hạng 15 Mô hình có độ chính xác tăng dần tuyệt đối (Holdout N = 6.508)</span>
+            <span>Bảng xếp hạng 15 Phiên bản Mô hình theo Accuracy Holdout (N = 6.508)</span>
             <span class="badge-pill high">CHAMPION: I 1.1</span>
           </div>
           <div class="kpi-strip" id="cv-kpis"></div>
@@ -137,8 +137,8 @@
               <thead>
                 <tr>
                   <th>STT</th><th>Phiên bản</th><th>Tên Mô hình</th><th>Họ thuật toán</th>
-                  <th>Accuracy</th><th>F1 (&gt;50K)</th><th>ROC-AUC</th><th>PR-AUC</th>
-                  <th>Brier</th><th>Lãi Bayes / 1k</th><th>Train (s)</th><th>Suy luận (ms/1k)</th><th>Gói (MB)</th>
+                  <th>Accuracy</th><th>F1 (&gt;50K)</th><th>ROC-AUC</th><th>AP (PR-AUC)</th>
+                  <th>Brier</th><th>Lãi mô phỏng/1k</th><th>Train (s)</th><th>Lô (ms/1k)</th><th>Gói (MB)</th>
                 </tr>
               </thead>
               <tbody></tbody>
@@ -148,7 +148,7 @@
 
         <div class="grid-2" style="margin-top:16px;">
           <div class="card">
-            <div class="card-title"><span>Phân tích Ablation (Đóng góp Tiền xử lý &amp; Đa nguồn BLS/WB)</span></div>
+            <div class="card-title"><span>Ablation có đối chứng 1 yếu tố (cùng XGBoost 280 cây)</span></div>
             <div class="table-wrap">
               <table id="ablation-table">
                 <thead>
@@ -160,7 +160,7 @@
           </div>
 
           <div class="card">
-            <div class="card-title"><span>Kiểm toán Công bằng (Fairness Audit theo Giới tính)</span></div>
+            <div class="card-title"><span>Kiểm tra Hiệu năng theo Giới tính (Chênh Recall 5,35 điểm %)</span></div>
             <div class="table-wrap">
               <table id="fairness-table">
                 <thead>
@@ -175,12 +175,12 @@
         <div class="card" style="margin-top:16px;">
           <div class="card-title"><span>Hệ thống 6 biểu đồ kiểm chứng Khoa học dữ liệu</span></div>
           <div class="fig-grid">
-            <div class="fig-card"><img src="/figures/05_benchmark_15_models.png" alt="Lộ trình 15 mô hình" loading="lazy" /><div class="fig-cap">1. Lộ trình 15 mô hình tăng dần độ chính xác &amp; ROC-AUC</div></div>
+            <div class="fig-card"><img src="/figures/05_benchmark_15_models.png" alt="Bảng xếp hạng 15 mô hình" loading="lazy" /><div class="fig-cap">1. Bảng xếp hạng 15 phiên bản mô hình theo Accuracy Holdout &amp; ROC-AUC</div></div>
             <div class="fig-card"><img src="/figures/06_roc_and_confusion_threshold.png" alt="ROC và Ma trận nhầm lẫn" loading="lazy" /><div class="fig-cap">2. Đường cong ROC (0,9325) &amp; So sánh Ngưỡng 0,50 vs Bayes 0,29</div></div>
-            <div class="fig-card"><img src="/figures/07_lift_and_profit_threshold.png" alt="Lift và Lợi nhuận" loading="lazy" /><div class="fig-cap">3. Biểu đồ Cumulative Gain / Lift 3,04× &amp; Đường cong Lợi nhuận Chiến dịch</div></div>
-            <div class="fig-card"><img src="/figures/08_shap_global_importance.png" alt="TreeSHAP toàn cục" loading="lazy" /><div class="fig-cap">4. Giải thích Toàn cục TreeSHAP — Top 12 Yếu tố quyết định thu nhập &gt;50K</div></div>
-            <div class="fig-card"><img src="/figures/09_error_and_fairness_audit.png" alt="Phân tích lỗi và Công bằng" loading="lazy" /><div class="fig-cap">5. Phân tích lỗi FN/FP theo nhóm tuổi &amp; Kiểm toán công bằng Giới tính</div></div>
-            <div class="fig-card"><img src="/figures/10_ablation_and_calibration.png" alt="Ablation và Calibration" loading="lazy" /><div class="fig-cap">6. Nghiên cứu Ablation (loại fnlwgt + BLS/WB) &amp; Hiệu chuẩn xác suất ECE 0,0145</div></div>
+            <div class="fig-card"><img src="/figures/07_lift_and_profit_threshold.png" alt="Lift và Lợi nhuận" loading="lazy" /><div class="fig-cap">3. Cumulative Gain / Lift 3,04× &amp; Đường cong Lợi nhuận mô phỏng (giả định biên $120 / chi phí $35)</div></div>
+            <div class="fig-card"><img src="/figures/08_shap_global_importance.png" alt="TreeSHAP toàn cục" loading="lazy" /><div class="fig-cap">4. Đóng góp Toàn cục TreeSHAP (thang log-odds) — Top 12 đặc trưng quan trọng</div></div>
+            <div class="fig-card"><img src="/figures/09_error_and_fairness_audit.png" alt="Phân tích lỗi FNR FPR và Giới tính" loading="lazy" /><div class="fig-cap">5. Phân tích Lỗi chuẩn FNR/FPR theo Nhóm tuổi &amp; Kiểm tra Hiệu năng theo Giới tính</div></div>
+            <div class="fig-card"><img src="/figures/10_ablation_and_calibration.png" alt="Ablation và Calibration" loading="lazy" /><div class="fig-cap">6. Ablation đối chứng 1 yếu tố (cùng XGBoost 280 cây) &amp; Hiệu chuẩn xác suất ECE 0,0145</div></div>
           </div>
         </div>
       </section>
@@ -346,11 +346,11 @@
             </div>
             <div class="arch-card">
               <h4>2. Dịch vụ REST API thời gian thực</h4>
-              <p>FastAPI tích hợp OpenAPI Swagger tại <code>/docs</code>, kiểm tra schema Pydantic tự động, tốc độ suy luận kèm Live TreeSHAP dưới 30 ms.</p>
+              <p>FastAPI tích hợp OpenAPI Swagger tại <code>/docs</code>, kiểm tra schema Pydantic tự động, độ trễ API đơn kèm Live TreeSHAP ~32–50 ms cục bộ (~160 ms trên Cloud).</p>
             </div>
             <div class="arch-card">
-              <h4>3. Triển khai Cloud 24/7 bằng Docker</h4>
-              <p>Container Debian Slim + <code>xgboost-cpu</code> chạy nhẹ dưới 320 MB RAM trên Render Cloud, hỗ trợ kiểm tra sức khỏe qua <code>/api/health</code>.</p>
+              <h4>3. Triển khai Cloud bằng Docker (Render Free)</h4>
+              <p>Container Debian Slim + <code>xgboost-cpu</code> chạy dưới 320 MB RAM trên Render Free (tự ngủ sau 15 phút nhàn rỗi, cold-start ~20–30 giây), hỗ trợ <code>/api/health</code>.</p>
             </div>
           </div>
           <div class="code-block">

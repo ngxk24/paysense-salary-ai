@@ -204,8 +204,8 @@
 
             <div class="mode-box no-print">
               <div class="mode-copy">
-                <strong>Tối ưu Lợi nhuận Chiến dịch (Bayes t* = 0,29)</strong>
-                <span>Mở rộng nhận diện &gt;50K (Recall 84,6%), lãi ròng +$13.323 / 1.000 KH</span>
+                <strong>Tối ưu Lợi nhuận Mô phỏng (Bayes t* = 0,29)</strong>
+                <span>Mở rộng nhận diện &gt;50K (Recall 84,6%), lãi mô phỏng +$13.323 / 1.000 KH (giả định biên $120, chi phí $35)</span>
               </div>
               <label class="toggle" title="Bật hoặc tắt ngưỡng tối ưu lợi nhuận Bayes">
                 <input type="checkbox" id="ov-profit-opt" onchange="toggleProfitMode()" />
@@ -220,7 +220,7 @@
               <div class="pane-head" style="margin-bottom:14px;">
                 <div>
                   <h2 class="pane-title">Yếu tố đẩy lên hoặc kéo giảm xác suất &gt;50K</h2>
-                  <p class="pane-sub">Giải thích cục bộ theo từng hồ sơ · Live TreeSHAP</p>
+                  <p class="pane-sub">Đóng góp cục bộ TreeSHAP trên thang log-odds (không hàm ý nhân quả)</p>
                 </div>
               </div>
 
@@ -271,7 +271,7 @@
         <!-- ROW 2: 6 PROFILE PILLARS (6-COLUMN STUDIO STRIP) -->
         <div class="section-bar">
           <h2>6 trụ cột hồ sơ quyết định thu nhập</h2>
-          <p>Nhấn vào từng thẻ để xem diễn giải thống kê từ nguồn US BLS &amp; World Bank</p>
+          <p>Nhấn vào từng thẻ để xem diễn giải thống kê mẫu Census 1994 &amp; chỉ số tham chiếu ngoại sinh (BLS/World Bank) · Đổi USD/VND chỉ quy đổi đơn vị tiền</p>
         </div>
 
         <div class="pillars-matrix">
@@ -629,8 +629,8 @@
       <section id="view-simulator" class="view">
         <div class="page-head">
           <div>
-            <h1>Mô phỏng nâng bậc thu nhập (Career What-If)</h1>
-            <p>Thử nghiệm tác động của việc học nâng bằng, tăng giờ làm hoặc đầu tư tài sản lên xác suất vượt mốc 50.000 USD/năm.</p>
+            <h1>Mô phỏng kịch bản hồ sơ (What-If Scenario)</h1>
+            <p>Thử nghiệm cách xác suất dự báo của mô hình thay đổi theo kịch bản đầu vào giả định (phản ánh tương quan mẫu, không khẳng định tác động nhân quả).</p>
           </div>
           <div class="head-actions">
             <button type="button" class="btn btn-secondary" onclick="resetSimulator()">Khôi phục hồ sơ gốc</button>
